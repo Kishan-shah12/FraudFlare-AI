@@ -110,24 +110,30 @@ export const MobileSidebar = ({
 }: React.ComponentProps<"div">) => {
   const { open, setOpen } = useSidebar();
   return (
-    <div
-      className={cn(
-        "h-14 px-4 py-3 flex flex-row md:hidden items-center justify-between bg-slate-900/90 backdrop-blur-md border-b border-slate-800 w-full z-40 sticky top-0",
-        className
-      )}
-      {...props}
-    >
-      <div className="flex items-center gap-2">
-        <img src="/favicon.svg" alt="FraudFlare AI" className="size-6 shrink-0" />
-        <span className="font-bold text-sm bg-gradient-to-r from-cyan-400 to-slate-200 bg-clip-text text-transparent">
-          FraudFlare AI
-        </span>
-      </div>
-      <div className="flex justify-end z-20">
-        <Menu
-          className="text-slate-300 hover:text-cyan-400 cursor-pointer size-6 transition-colors"
-          onClick={() => setOpen(!open)}
-        />
+    <>
+      <div
+        className={cn(
+          "h-14 px-4 py-3 flex flex-row md:hidden items-center justify-between bg-slate-900/90 backdrop-blur-md border-b border-slate-800 w-full z-40 sticky top-0",
+          className
+        )}
+        {...props}
+      >
+        <div className="flex items-center gap-2">
+          <img src="/favicon.svg" alt="FraudFlare AI" className="size-6 shrink-0" />
+          <span className="font-bold text-sm bg-gradient-to-r from-cyan-400 to-slate-200 bg-clip-text text-transparent">
+            FraudFlare AI
+          </span>
+        </div>
+        <div className="flex justify-end z-20">
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            onClick={() => setOpen(!open)}
+            className="p-1 text-slate-300 hover:text-cyan-400 cursor-pointer transition-colors"
+          >
+            <Menu className="size-6" />
+          </button>
+        </div>
       </div>
       <AnimatePresence>
         {open && (
@@ -136,25 +142,27 @@ export const MobileSidebar = ({
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "-100%", opacity: 0 }}
             transition={{
-              duration: 0.3,
+              duration: 0.25,
               ease: "easeInOut",
             }}
             className={cn(
-              "fixed h-full w-full inset-0 bg-slate-950/95 backdrop-blur-xl p-6 sm:p-8 z-[120] flex flex-col justify-between overflow-y-auto border-r border-slate-800",
+              "fixed inset-0 h-dvh w-screen md:hidden bg-slate-950/98 backdrop-blur-xl p-6 z-[120] flex flex-col justify-between overflow-y-auto border-r border-slate-800",
               className
             )}
           >
-            <div
-              className="absolute right-6 top-6 z-50 text-slate-300 hover:text-cyan-400 cursor-pointer"
-              onClick={() => setOpen(!open)}
+            <button
+              type="button"
+              aria-label="Close navigation menu"
+              className="absolute right-5 top-5 z-50 p-1.5 text-slate-300 hover:text-cyan-400 cursor-pointer"
+              onClick={() => setOpen(false)}
             >
               <X className="size-6" />
-            </div>
+            </button>
             {children}
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </>
   );
 };
 
