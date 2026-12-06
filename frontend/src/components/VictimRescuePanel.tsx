@@ -2,11 +2,13 @@
 // GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  VictimRescuePanel Component
-//  Compact post-incident guidance without collecting sensitive data.
+//  Compact post-incident guidance, direct 1930 phone call,
+//  and live scam complaint filing without collecting OTPs/passwords.
 // ────────────────────────────────────────────────────────────
 
 import { useState } from 'react';
-import { LifeBuoy, PhoneCall, ExternalLink, Lock } from 'lucide-react';
+import { LifeBuoy, PhoneCall, ExternalLink, Lock, Flag, CheckCircle2, AlertCircle } from 'lucide-react';
+import { submitScamReport } from '../lib/api';
 
 type IncidentType = 'clicked_link' | 'shared_otp' | 'transferred_money' | 'installed_app';
 
@@ -63,11 +65,41 @@ export function VictimRescuePanel() {
   const [selected, setSelected] = useState<IncidentType>('transferred_money');
   const activeGuide = RESCUE_GUIDES.find((g) => g.id === selected) ?? RESCUE_GUIDES[0];
 
+  // Direct Scam Complaint / Report Form
+  const [reportTarget, setReportTarget] = useState('');
+  const [reportType, setReportType] = useState('bank_kyc_scam');
+  const [reportDetails, setReportDetails] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [reportSuccess, setReportSuccess] = useState<string | null>(null);
+  const [reportError, setReportError] = useState<string | null>(null);
+
+  const handleReportSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reportTarget.trim() || submitting) return;
+    setSubmitting(true);
+    setReportSuccess(null);
+    setReportError(null);
+    try {
+      const res = await submitScamReport({
+        target: reportTarget,
+        type: reportType,
+        details: reportDetails,
+      });
+      setReportSuccess(`Complaint recorded (Ref: ${res.report_id.slice(0, 8)}…) for "${res.target}".`);
+      setReportTarget('');
+      setReportDetails('');
+    } catch (err) {
+      setReportError(err instanceof Error ? err.message : 'Unable to submit report.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <section
       id="victim-rescue-panel"
       aria-label="Victim Rescue guidance"
-      className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 shadow-xl"
+      className="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 shadow-xl"
     >
       <div className="flex items-start justify-between gap-3 flex-wrap mb-4">
         <div className="flex items-center gap-3">
@@ -76,10 +108,10 @@ export function VictimRescuePanel() {
           </div>
           <div>
             <h3 className="text-base sm:text-lg font-bold text-slate-100 m-0">
-              Victim Rescue — Immediate Action Guide
+              Victim Rescue — Immediate Action &amp; Complaint Filing
             </h3>
             <p className="text-xs text-slate-400 m-0 mt-0.5">
-              Select what happened to get step-by-step recovery guidance. We never ask for or store OTPs or passwords.
+              Select what happened, call 1930 directly, or file a scam report. We never ask for or store OTPs or passwords.
             </p>
           </div>
         </div>
@@ -106,8 +138,8 @@ export function VictimRescuePanel() {
         })}
       </div>
 
-      {/* Instructions + India Helplines */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      {/* Instructions + India Helplines (tel:1930) */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
         <div className="lg:col-span-2 rounded-xl bg-slate-950/75 border border-slate-800 p-4">
           <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2.5 font-semibold">
             Recommended Steps: {activeGuide.label}
@@ -122,27 +154,29 @@ export function VictimRescuePanel() {
         </div>
 
         <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-4 flex flex-col justify-between gap-3">
-          <div>
-            <p className="text-[11px] font-mono uppercase tracking-wider text-rose-300 mb-2 font-semibold flex items-center gap-1.5">
-              <PhoneCall className="w-3.5 h-3.5" /> India Financial Fraud Helplines
+          <div className="space-y-2.5">
+            <p className="text-[11px] font-mono uppercase tracking-wider text-rose-300 m-0 font-semibold flex items-center gap-1.5">
+              <PhoneCall className="w-3.5 h-3.5" /> India Cybercrime Bureau
             </p>
-            <ul className="space-y-1.5 m-0 p-0 list-none text-xs text-slate-300">
-              <li>
-                <strong className="text-slate-100">Helpline:</strong> Call <span className="font-mono text-cyan-300 font-bold">1930</span> promptly
-              </li>
-              <li>
-                <strong className="text-slate-100">Portal:</strong>{' '}
-                <a
-                  href="https://cybercrime.gov.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-cyan-400 hover:underline inline-flex items-center gap-1"
-                >
-                  cybercrime.gov.in <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>Preserve transaction IDs, messages, and screenshots.</li>
-            </ul>
+            <a
+              href="tel:1930"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-md transition-colors"
+            >
+              <PhoneCall className="w-4 h-4" />
+              <span>Call 1930 (Open Phone App)</span>
+            </a>
+            <a
+              href="https://cybercrime.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 transition-colors"
+            >
+              <span>Report at cybercrime.gov.in</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <p className="text-[11px] text-slate-400 m-0">
+              Preserve transaction IDs (UTR), messages, and screenshots.
+            </p>
           </div>
           <p className="text-[11px] text-slate-400 m-0 pt-2 border-t border-slate-800 flex items-start gap-1.5">
             <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
@@ -152,6 +186,93 @@ export function VictimRescuePanel() {
           </p>
         </div>
       </div>
+
+      {/* Direct Scam Complaint Filing Form */}
+      <form
+        onSubmit={handleReportSubmit}
+        className="rounded-xl bg-slate-950/75 border border-slate-800 p-4 space-y-3"
+      >
+        <div className="flex items-center gap-2">
+          <Flag className="w-4 h-4 text-amber-400 shrink-0" />
+          <h4 className="text-xs sm:text-sm font-bold text-slate-100 m-0">
+            File a Scam Report Directly
+          </h4>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="sm:col-span-2">
+            <label htmlFor="report-target" className="block mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              Scammer URL, Phone Number, or UPI ID <span className="text-rose-500">*</span>
+            </label>
+            <input
+              id="report-target"
+              type="text"
+              required
+              minLength={2}
+              value={reportTarget}
+              onChange={(e) => setReportTarget(e.target.value)}
+              placeholder="e.g. https://sbi-kyc-verify.top or +919876543210 or scammer@okaxis"
+              className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700/80 text-sm text-slate-100 placeholder:text-slate-500 font-mono focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="report-type" className="block mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              Scam Category
+            </label>
+            <select
+              id="report-type"
+              value={reportType}
+              onChange={(e) => setReportType(e.target.value)}
+              className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700/80 text-sm text-slate-100 font-mono focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
+            >
+              <option value="bank_kyc_scam">Bank / KYC Scam</option>
+              <option value="upi_payment_fraud">UPI / Payment Fraud</option>
+              <option value="digital_arrest">Digital Arrest / Extortion</option>
+              <option value="fake_job_lottery">Fake Job / Lottery</option>
+              <option value="phishing_url">Suspicious URL</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="report-details" className="block mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+            Incident Details (Do NOT enter OTPs or passwords)
+          </label>
+          <textarea
+            id="report-details"
+            rows={2}
+            maxLength={1000}
+            value={reportDetails}
+            onChange={(e) => setReportDetails(e.target.value)}
+            placeholder="Describe what happened (e.g., caller claimed to be from bank and asked to click link)..."
+            className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700/80 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
+          />
+        </div>
+
+        {reportSuccess && (
+          <div role="status" className="flex items-center gap-2 text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{reportSuccess}</span>
+          </div>
+        )}
+        {reportError && (
+          <div role="alert" className="flex items-center gap-2 text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{reportError}</span>
+          </div>
+        )}
+
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            disabled={submitting || !reportTarget.trim()}
+            className="px-4 py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white disabled:opacity-50 cursor-pointer transition-all"
+          >
+            {submitting ? 'Submitting Report…' : 'Submit Scam Report'}
+          </button>
+        </div>
+      </form>
     </section>
   );
 }

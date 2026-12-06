@@ -180,6 +180,54 @@ export async function scanAudioRecording(
   return (await response.json()) as ScanResponse;
 }
 
+export interface ScamReportPayload {
+  target: string;
+  type: string;
+  details: string;
+}
+
+export interface ScamReportResponse {
+  status: string;
+  message: string;
+  report_id: string;
+  target: string;
+  timestamp: string;
+}
+
+/**
+ * Submits a scam complaint/report directly to `POST /api/v1/report`.
+ */
+export async function submitScamReport(payload: ScamReportPayload): Promise<ScamReportResponse> {
+  if (!API_BASE_URL) {
+    throw new Error('Backend API URL is not configured (VITE_API_BASE_URL).');
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/api/v1/report`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        target: payload.target.trim(),
+        type: payload.type,
+        details: payload.details.trim(),
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : 'Network error';
+    throw new Error(`Unable to reach FraudFlare AI backend: ${detail}`);
+  }
+
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    const detail = data?.detail || `HTTP ${response.status}`;
+    throw new Error(detail);
+  }
+
+  return (await response.json()) as ScamReportResponse;
+}
+
 // ── Explicit Judge Demo Mode (never called automatically on error) ──
 
 const SIMULATED_DEMO_RESPONSES: Record<string, ScanResponse> = {

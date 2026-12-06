@@ -130,6 +130,121 @@ function detectInputType(text: string): string {
   return '💬 Text / Message';
 }
 
+const SCREENSHOT_PRESETS = [
+  {
+    id: 'ss-bank-kyc',
+    label: '🏦 Fake Bank KYC Screenshot',
+    filename: 'sbi-kyc-sms-screenshot.png',
+    sender: '+919876543210',
+    channel: 'sms' as Channel,
+    lines: [
+      'SMS from +919876543210',
+      '--------------------------------',
+      'URGENT: Your SBI account will be',
+      'suspended today. Complete KYC',
+      'immediately & share OTP at:',
+      'https://sbi-kyc-verify.top',
+    ],
+    note: 'URGENT: Your SBI account will be suspended today. Complete KYC immediately & share OTP at https://sbi-kyc-verify.top',
+  },
+  {
+    id: 'ss-upi-receipt',
+    label: '💳 Fake UPI Receipt Screenshot',
+    filename: 'fake-gpay-receipt.png',
+    sender: 'refund-support@okaxis',
+    channel: 'upi_handle' as Channel,
+    lines: [
+      'Google Pay',
+      'Transaction Successful - Rs. 4,999',
+      'Paid to: Support Desk',
+      'UPI ID: refund-support@okaxis',
+      'Scan QR or approve collect to',
+      'receive instant refund.',
+    ],
+    note: 'Google Pay Transaction Successful Paid to refund-support@okaxis scan QR to receive refund',
+  },
+];
+
+const VOICE_PRESETS = [
+  {
+    id: 'vc-digital-arrest',
+    label: '🚔 Digital Arrest CBI Call',
+    sender: '+917788990011',
+    filename: 'digital-arrest-call.wav',
+    transcript:
+      'Hello, I am calling from CBI Cyber Crime Cell. A parcel with illegal items was seized in your name. You are under Digital Arrest—stay on video call and transfer ₹50,000 bail immediately.',
+  },
+  {
+    id: 'vc-bank-otp',
+    label: '🏦 Fake Bank KYC Call',
+    sender: '+919876543210',
+    filename: 'fake-bank-kyc-call.wav',
+    transcript:
+      'Sir, your SBI debit card and netbanking will be blocked in 2 hours. Tell me the 6-digit OTP sent to your phone right now to complete your KYC.',
+  },
+  {
+    id: 'vc-electricity',
+    label: '⚡ Electricity Disconnection Call',
+    sender: '+919812345678',
+    filename: 'electricity-threat-call.wav',
+    transcript:
+      'Your electricity meter will be disconnected tonight at 9:30 PM because your last bill is pending. Pay ₹2,450 immediately via UPI or download AnyDesk.',
+  },
+];
+
+function createSampleScreenshotFile(lines: string[], filename: string): Promise<File> {
+  return new Promise((resolve) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 520;
+    canvas.height = 300;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = 'bold 18px monospace';
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, 28, 56 + idx * 36);
+      });
+    }
+    canvas.toBlob((blob) => {
+      resolve(new File([blob ?? new Blob()], filename, { type: 'image/png' }));
+    }, 'image/png');
+  });
+}
+
+function createSampleWavFile(filename: string): File {
+  // Valid 1-second 8kHz mono PCM WAV with subtle audible tone
+  const sampleRate = 8000;
+  const numSamples = sampleRate;
+  const buffer = new ArrayBuffer(44 + numSamples * 2);
+  const view = new DataView(buffer);
+  const writeStr = (offset: number, str: string) => {
+    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+  };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + numSamples * 2, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, numSamples * 2, true);
+  for (let i = 0; i < numSamples; i++) {
+    const sample = Math.sin((2 * Math.PI * 440 * i) / sampleRate) * 0.12;
+    view.setInt16(44 + i * 2, sample * 32767, true);
+  }
+  return new File([buffer], filename, { type: 'audio/wav' });
+}
+
 type InputMode = 'text' | 'screenshot' | 'voice';
 
 // ── Props ─────────────────────────────────────────────────────
@@ -161,6 +276,7 @@ export function ScannerInput({
 
   // Screenshot / PDF state
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
   const [imageNote, setImageNote] = useState('');
 
   // Voice / Call Recording state
@@ -178,9 +294,10 @@ export function ScannerInput({
   useEffect(() => {
     return () => {
       if (audioPreviewUrl) URL.revokeObjectURL(audioPreviewUrl);
+      if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
       speechRecRef.current?.stop();
     };
-  }, [audioPreviewUrl]);
+  }, [audioPreviewUrl, imagePreviewUrl]);
 
   const MAX = 8000;
   const charFrac = content.length / MAX;
@@ -336,6 +453,26 @@ export function ScannerInput({
     onScanComplete(demo, 'SIMULATED_DEMO');
   };
 
+  const loadScreenshotPreset = async (preset: (typeof SCREENSHOT_PRESETS)[number]) => {
+    const file = await createSampleScreenshotFile(preset.lines, preset.filename);
+    setUploadedImage(file);
+    setImageNote(preset.note);
+    setSender(preset.sender);
+    setChannel(preset.channel);
+    if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
+    setImagePreviewUrl(URL.createObjectURL(file));
+  };
+
+  const loadVoicePreset = (preset: (typeof VOICE_PRESETS)[number]) => {
+    const wav = createSampleWavFile(preset.filename);
+    setAudioFile(wav);
+    setCallTranscript(preset.transcript);
+    setSender(preset.sender);
+    setRecordingError(null);
+    if (audioPreviewUrl) URL.revokeObjectURL(audioPreviewUrl);
+    setAudioPreviewUrl(URL.createObjectURL(wav));
+  };
+
   const handleClear = () => {
     setContent('');
     setSender('');
@@ -345,6 +482,10 @@ export function ScannerInput({
     setAudioFile(null);
     setCallTranscript('');
     setRecordingError(null);
+    if (imagePreviewUrl) {
+      URL.revokeObjectURL(imagePreviewUrl);
+      setImagePreviewUrl(null);
+    }
     if (audioPreviewUrl) {
       URL.revokeObjectURL(audioPreviewUrl);
       setAudioPreviewUrl(null);
@@ -565,13 +706,42 @@ export function ScannerInput({
           {inputMode === 'screenshot' && (
             <div className="space-y-3">
               <div>
+                <p className="text-[11px] mb-2 text-slate-400 uppercase font-bold tracking-wider">
+                  Example Screenshots
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {SCREENSHOT_PRESETS.map((sp) => (
+                    <Button
+                      key={sp.id}
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      disabled={isDisabled}
+                      onClick={() => loadScreenshotPreset(sp)}
+                      className="text-xs bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/60 cursor-pointer"
+                    >
+                      {sp.label}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+              <div>
                 <label className="block mb-1.5 text-[11px] font-semibold tracking-wide uppercase text-slate-400">
                   Message Screenshot or PDF <span className="text-rose-500">*</span>
                 </label>
                 <UploadDropzone
-                  onFileAccepted={(file) => setUploadedImage(file)}
+                  onFileAccepted={(file) => {
+                    setUploadedImage(file);
+                    if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
+                    setImagePreviewUrl(file.type.startsWith('image/') ? URL.createObjectURL(file) : null);
+                  }}
                   disabled={isDisabled}
                 />
+                {imagePreviewUrl && (
+                  <div className="mt-2.5 rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950 p-2 max-w-sm">
+                    <img src={imagePreviewUrl} alt="Selected screenshot preview" className="w-full h-auto rounded-lg" />
+                  </div>
+                )}
               </div>
               <div>
                 <label htmlFor="screenshot-note" className="block mb-1.5 text-[11px] font-semibold tracking-wide uppercase text-slate-400">
@@ -593,6 +763,26 @@ export function ScannerInput({
           {/* ── Mode 3: Voice / Call Recording ───────────────── */}
           {inputMode === 'voice' && (
             <div className="space-y-3">
+              <div>
+                <p className="text-[11px] mb-2 text-slate-400 uppercase font-bold tracking-wider">
+                  Example Voice Call Clips
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {VOICE_PRESETS.map((vp) => (
+                    <Button
+                      key={vp.id}
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      disabled={isDisabled || isRecording}
+                      onClick={() => loadVoicePreset(vp)}
+                      className="text-xs bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/60 cursor-pointer"
+                    >
+                      {vp.label}
+                    </Button>
+                  ))}
+                </div>
+              </div>
               <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div>
