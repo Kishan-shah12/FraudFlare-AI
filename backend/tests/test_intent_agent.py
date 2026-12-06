@@ -142,7 +142,7 @@ async def test_intent_agent_offline_heuristic_fallback(monkeypatch: pytest.Monke
 @pytest.mark.asyncio
 async def test_intent_agent_groq_mock_integration(monkeypatch: pytest.MonkeyPatch) -> None:
     """Verifies that valid Groq JSON responses are properly parsed into IntentAgentResult."""
-    monkeypatch.setenv("GROQ_API_KEY", "gsk_valid_mock_key_1234567890abcdef")
+    monkeypatch.setenv("GROQ_API_KEY", "unit_groq_fixture_value_0123456789ab")
     monkeypatch.setenv("GEMINI_API_KEY", "")
 
     mock_json = {
@@ -346,7 +346,7 @@ async def test_intent_agent_capitalization_and_punctuation_variations(monkeypatc
 @pytest.mark.asyncio
 async def test_intent_agent_llm_timeout_triggers_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
     """Requirement I: When LLM call exceeds SLA timeout, agent cleanly falls back without failing."""
-    monkeypatch.setenv("GROQ_API_KEY", "gsk_valid_mock_key_1234567890abcdef")
+    monkeypatch.setenv("GROQ_API_KEY", "unit_groq_fixture_value_0123456789ab")
     monkeypatch.setenv("GEMINI_API_KEY", "")
 
     async def _mock_timeout(*args, **kwargs):
@@ -366,7 +366,7 @@ async def test_intent_agent_llm_timeout_triggers_fallback(monkeypatch: pytest.Mo
 @pytest.mark.asyncio
 async def test_intent_agent_invalid_llm_response_triggers_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
     """Requirement J: When LLM returns malformed/unparseable JSON, fallback executes safely."""
-    monkeypatch.setenv("GROQ_API_KEY", "gsk_valid_mock_key_1234567890abcdef")
+    monkeypatch.setenv("GROQ_API_KEY", "unit_groq_fixture_value_0123456789ab")
     monkeypatch.setenv("GEMINI_API_KEY", "")
 
     # Mock _analyze_with_groq returning None (which happens on json.JSONDecodeError)
@@ -732,8 +732,8 @@ async def test_intent_agent_multi_llm_primary_gemini_priority(monkeypatch: pytes
     Verify Primary is Google Gemini Flash (gemini-1.5-flash).
     When Gemini succeeds, Groq is NOT called, and result has high confidence without RULES_ONLY_FALLBACK.
     """
-    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyMockKeyGeminiRealFormat1234567890")
-    monkeypatch.setenv("GROQ_API_KEY", "gsk_valid_mock_key_1234567890abcdef")
+    monkeypatch.setenv("GEMINI_API_KEY", "unit_gemini_fixture_value_0123456789")
+    monkeypatch.setenv("GROQ_API_KEY", "unit_groq_fixture_value_0123456789ab")
 
     gemini_mock = {
         "risk_score": 95.0,
@@ -766,8 +766,8 @@ async def test_intent_agent_multi_llm_secondary_groq_fallback(monkeypatch: pytes
     FR-11 Multi-LLM Fallback:
     When Primary (Gemini) fails or times out, Secondary (Groq LLaMA-3) is invoked as fallback.
     """
-    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyMockKeyGeminiRealFormat1234567890")
-    monkeypatch.setenv("GROQ_API_KEY", "gsk_valid_mock_key_1234567890abcdef")
+    monkeypatch.setenv("GEMINI_API_KEY", "unit_gemini_fixture_value_0123456789")
+    monkeypatch.setenv("GROQ_API_KEY", "unit_groq_fixture_value_0123456789ab")
 
     groq_mock = {
         "risk_score": 88.0,
@@ -800,8 +800,8 @@ async def test_intent_agent_multi_llm_rules_only_fallback_contract(monkeypatch: 
     When both Gemini and Groq fail, the result MUST be explicitly flagged as
     RULES_ONLY_FALLBACK with confidence set to LOW / 0.5.
     """
-    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyMockKeyGeminiRealFormat1234567890")
-    monkeypatch.setenv("GROQ_API_KEY", "gsk_valid_mock_key_1234567890abcdef")
+    monkeypatch.setenv("GEMINI_API_KEY", "unit_gemini_fixture_value_0123456789")
+    monkeypatch.setenv("GROQ_API_KEY", "unit_groq_fixture_value_0123456789ab")
 
     with patch("agents.intent_agent._analyze_with_gemini", side_effect=RuntimeError("Gemini error")), \
          patch("agents.intent_agent._analyze_with_groq", side_effect=RuntimeError("Groq error")):
