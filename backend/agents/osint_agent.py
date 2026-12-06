@@ -1,7 +1,7 @@
 # ============================================================
 # OWNER: VANSH & ATHARV
 # FILE: backend/agents/osint_agent.py
-# PURPOSE: Parallel OSINT Past History Search Agent for PhishLens
+# PURPOSE: Parallel OSINT Past History Search Agent for FraudFlare AI
 #          Multi-Source Intelligence:
 #          - Path 1: Internal DB (crowdsourced_scams.json + reports table)
 #          - Path 2: Brave Search API (with ProviderBudget & TTL cache)
@@ -127,7 +127,7 @@ async def _search_internal_db(target: str) -> Optional[dict]:
             return {
                 "scam_category": f"COMMUNITY_REPORTED_{latest.get('type', 'SCAM').upper()}",
                 "complaint_count": count,
-                "proof_summary": f"Reported {count} time(s) by PhishLens verified community reporters.",
+                "proof_summary": f"Reported {count} time(s) by FraudFlare AI verified community reporters.",
                 "last_reported": latest.get("timestamp"),
             }
     except Exception as e:
@@ -176,7 +176,7 @@ async def _search_brave_api(target: str) -> Tuple[int, List[str]]:
     headers = {
         "Accept": "application/json",
         "X-Subscription-Token": brave_key,
-        "User-Agent": "PhishLens-ScamShield/1.0"
+        "User-Agent": "FraudFlare-AI/2.0"
     }
 
     try:
@@ -219,7 +219,7 @@ async def _search_reddit_api(target: str) -> Tuple[int, List[str]]:
     query = f'"{target}" scam'
     url = "https://www.reddit.com/search.json"
     headers = {
-        "User-Agent": os.getenv("REDDIT_USER_AGENT", "PhishLens:v1.0 (by /u/scamshield_bot)")
+        "User-Agent": os.getenv("REDDIT_USER_AGENT", "FraudFlareAI:v2.0")
     }
 
     try:
@@ -333,14 +333,14 @@ async def analyze_osint(req: ScanRequest) -> OsintHistoryResult:
         count = internal_record.get("complaint_count", 1)
         total_complaints += count
         category = internal_record.get("scam_category", "GENERAL_FRAUD")
-        proof = internal_record.get("proof_summary", f"Flagged {count} times by PhishLens community.")
+        proof = internal_record.get("proof_summary", f"Flagged {count} times by FraudFlare AI community.")
         proof_snippet = proof
         flags.append("CROWDSOURCED_SCAM_FLAGGED")
         flags.append(f"CATEGORY_{category}")
 
         reports.append(
             OsintReportItem(
-                source="PhishLens Crowdsource DB",
+                source="FraudFlare AI Crowdsource DB",
                 scam_category=category,
                 details=proof,
                 frequency_flagged=count,

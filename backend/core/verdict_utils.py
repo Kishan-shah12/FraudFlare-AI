@@ -1,5 +1,5 @@
 """
-PhishLens - Verdict & Recommendation Generator
+FraudFlare AI - Verdict & Recommendation Generator
 Owner: AVIKA
 Generates human-readable, explainable scam verdicts and actionable intervention advisories.
 Includes the 1930 Cyber Cell Complaint Generator for cybercrime.gov.in / NCRP portal.
@@ -551,7 +551,7 @@ def format_1930_complaint(
     of Home Affairs / I4C format for online financial fraud complaints.
 
     Args:
-        scan_response:  Completed ScanResponse from PhishLens pipeline.
+        scan_response:  Completed ScanResponse from FraudFlare AI pipeline.
         victim_name:    Victim's full name (or leave None for a fill-in template).
         victim_phone:   Victim's contact number (or None for template placeholder).
         incident_date:  ISO-format incident date string; defaults to scan timestamp.
@@ -623,7 +623,7 @@ def format_1930_complaint(
 CYBER CRIME COMPLAINT — NATIONAL CYBER CRIME REPORTING PORTAL
 Helpline  : 1930 (24\u00d77 National Cyber Crime Helpline)
 Portal    : https://cybercrime.gov.in
-PhishLens Scan Reference : {scan_response.scan_id}
+FraudFlare AI Scan Reference : {scan_response.scan_id}
 Generated : {generated_at}
 {DIVIDER}
 
@@ -635,7 +635,7 @@ Incident Date   : {incident_dt}
 SECTION B — INCIDENT DESCRIPTION
 I am writing to report a suspected cybercrime / online financial fraud.
 I received a suspicious communication that was automatically flagged as
-HIGH RISK by PhishLens real-time scam interception analysis.
+HIGH RISK by FraudFlare AI real-time scam interception analysis.
 
 Threat Verdict    : {scan_response.verdict}
 Risk Score        : {scan_response.overall_risk_score}/100
@@ -643,7 +643,7 @@ Threat Category   : {risk_tier_val}
 Confidence Level  : {scan_response.confidence}
 Recommended Action: {action_val}
 
-SECTION C — TECHNICAL EVIDENCE (PhishLens Audit Trail)
+SECTION C — TECHNICAL EVIDENCE (FraudFlare AI Audit Trail)
 Scan ID       : {scan_response.scan_id}
 Scan Time     : {scan_response.timestamp}
 

@@ -6,7 +6,7 @@
 
 FraudFlare AI is a digital scam detection and prevention platform that identifies suspicious messages, fraudulent URLs, impersonation, fake offers, phishing attempts, and social-engineering attacks, explains the evidence in plain language, and guides users toward safer decisions.
 
-> Built upon and evolved from the open-source [PhishLens](https://github.com/avksr/PhishLens) repository (MIT License).
+> **Repository:** [github.com/Kishan-shah12/FraudFlare-AI](https://github.com/Kishan-shah12/FraudFlare-AI.git) — FraudFlare AI (evolved from PhishLens).
 
 ---
 
@@ -155,4 +155,4 @@ Open `http://localhost:5173`.
 ## License & Acknowledgment
 
 Preserved under the original **MIT License** ([LICENSE](LICENSE)).  
-Acknowledgment: Originally forked/evolved from [avksr/PhishLens](https://github.com/avksr/PhishLens).
+Repository: [https://github.com/Kishan-shah12/FraudFlare-AI.git](https://github.com/Kishan-shah12/FraudFlare-AI.git)

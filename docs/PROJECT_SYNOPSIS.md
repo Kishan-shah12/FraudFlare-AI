@@ -268,5 +268,5 @@ Where $w_i$ is the dynamically normalized weight for agent $i$, and $S_i$ is the
 
 ---
 
-> **Repository:** [github.com/avksr/PhishLens](https://github.com/avksr/PhishLens)  
+> **Repository:** [github.com/Kishan-shah12/FraudFlare-AI](https://github.com/Kishan-shah12/FraudFlare-AI.git)  
 > **License:** MIT

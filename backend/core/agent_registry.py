@@ -68,7 +68,7 @@ class AgentRegistry:
     def evaluate_environment(self) -> Dict[str, Dict[str, Any]]:
         """Inspect environment keys and determine agent activation status."""
         self._status.clear()
-        logger.info("── PhishLens Multi-Agent Startup Registry Check ──")
+        logger.info("── FraudFlare AI Multi-Agent Startup Registry Check ──")
 
         for agent, spec in AGENT_KEY_REQUIREMENTS.items():
             keys = spec["keys"]

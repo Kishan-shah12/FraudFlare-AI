@@ -1,5 +1,5 @@
 # ============================================================
-# PhishLens API Routes & Controllers
+# FraudFlare AI API Routes & Controllers
 # ============================================================
 
 import hashlib
@@ -177,7 +177,7 @@ async def submit_scam_report(payload: ReportCreateRequest, request: Request):
 
     return {
         "status": "REPORT_RECORDED",
-        "message": "Report registered in PhishLens crowdsourced database.",
+        "message": "Report registered in FraudFlare AI crowdsourced database.",
         "report_id": record["id"],
         "target": record["target"],
         "timestamp": record["timestamp"],
@@ -298,7 +298,7 @@ async def get_system_status():
 async def health_check():
     return {
         "status": "HEALTHY",
-        "service": "PhishLens ScamShield API",
+        "service": "FraudFlare AI API",
         "version": "2.0.0",
         "capabilities": [
             "URL Typosquatting & Threat Intel",
