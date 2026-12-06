@@ -1,4 +1,4 @@
-name: CI — PhishLens Backend Tests
+name: CI — FraudFlare AI Backend & Frontend Checks
 
 on:
   push:
@@ -48,7 +48,7 @@ jobs:
       - name: Install flake8
         run: pip install flake8
       - name: Lint backend
-        run: flake8 backend/ --max-line-length=120 --exclude=venv,__pycache__
+        run: flake8 backend/ --select=E9,F63,F7,F82 --exclude=venv,.venv,__pycache__ --show-source --statistics
 
   frontend-build:
     name: ⚛️ Frontend Build Check

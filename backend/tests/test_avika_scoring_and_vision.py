@@ -13,6 +13,7 @@ Comprehensive Unit & Integration Test Suites for Avika's Deliverables:
 
 import io
 import pytest
+from unittest.mock import patch
 from PIL import Image, ImageDraw
 
 from agents.bank_identity_agent import (
@@ -193,7 +194,15 @@ async def test_fake_payment_receipt_splicing_detection():
     img.save(buf, format="JPEG", quality=90)
     image_bytes = buf.getvalue()
 
-    result = await analyze_image_screenshot(image_bytes)
+    with patch(
+        "agents.vision_agent.extract_ocr_from_image",
+        return_value=(
+            "Paid to Mohd Imran Google Pay Transaction Successful UPI ID refund-support@okaxis",
+            ["refund-support@okaxis"],
+            [],
+        ),
+    ):
+        result = await analyze_image_screenshot(image_bytes)
     assert result.status == AgentStatusEnum.SUCCESS
     assert result.is_receipt_matched is True
     assert result.receipt_template == "GPAY"

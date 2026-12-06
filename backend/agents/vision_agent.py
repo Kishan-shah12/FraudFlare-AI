@@ -20,12 +20,11 @@ from __future__ import annotations
 
 import io
 import logging
-import math
 import os
 import re
 import time
 import threading
-from typing import Any, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from PIL import Image, ImageChops, ImageEnhance, ImageStat
 from shared.models import (

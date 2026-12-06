@@ -15,13 +15,11 @@
 import os
 import pytest
 import asyncio
-import hashlib
 import httpx
 from unittest.mock import patch
 
 from shared.models import (
     ScanRequest,
-    ScanResponse,
     ChannelEnum,
     ModalityEnum,
     AgentStatusEnum,
@@ -38,8 +36,6 @@ from core.upload_validator import (
 from core.db_logger import (
     add_crowdsourced_report,
     get_reports_by_target,
-    get_scan_by_id,
-    log_scan_audit
 )
 from agents.osint_agent import analyze_osint, is_ddg_scraping_enabled
 from main import app

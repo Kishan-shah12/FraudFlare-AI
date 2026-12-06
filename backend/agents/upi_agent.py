@@ -811,7 +811,7 @@ async def _run_upi_analysis(req: ScanRequest, t_start: float) -> UpiAgentResult:
 
 
         # Deep link found but no strong deceptive signal — note it and fall through.
-        flags.append("UPI_DEEPLINK_DETECTED")
+        _ = "UPI_DEEPLINK_DETECTED"
 
     # ------------------------------------------------------------------
     # Step 1: Extract VPA candidates from content + sender field

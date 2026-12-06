@@ -6,7 +6,7 @@ the submitted message. Zero extra LLM calls. Never fabricates evidence.
 """
 
 import re
-from typing import List, Optional, Tuple
+from typing import List, Optional
 from shared.models import (
     AgentStatusEnum,
     DetectedIntentEnum,
