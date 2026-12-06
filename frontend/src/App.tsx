@@ -5,7 +5,7 @@
 
 import './index.css';
 import { useState, useEffect } from 'react';
-import { LayoutDashboard, Shield, FileText, Settings, Activity, Radio, LifeBuoy, Dna, Sun, Moon } from 'lucide-react';
+import { LayoutDashboard, Shield, FileText, Settings, Activity, Radio, LifeBuoy, Dna, Sun, Moon, HelpCircle } from 'lucide-react';
 import { Sidebar, SidebarBody, SidebarLink, type Links } from './components/ui/sidebar';
 import { BentoGrid, BentoGridItem } from './components/ui/bento-grid';
 import { getUiTreatment, checkBackendHealth } from './lib/api';
@@ -18,6 +18,7 @@ import { InterceptionModal } from './components/InterceptionModal';
 import { BeforeYouActCard }  from './components/BeforeYouActCard';
 import { ScamDnaPanel }      from './components/ScamDnaPanel';
 import { VictimRescuePanel } from './components/VictimRescuePanel';
+import { ScamQuizPanel }     from './components/ScamQuizPanel';
 import { LandingPage }       from './components/landing/LandingPage';
 
 const SUPPORTED_CATEGORIES = [
@@ -157,6 +158,15 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
       active: false,
       onClick: () => {
         document.getElementById('victim-rescue-panel')?.scrollIntoView({ behavior: 'smooth' });
+      },
+    },
+    {
+      label: "Scam Quiz",
+      href: "#scam-quiz-panel",
+      icon: <HelpCircle className="size-5 shrink-0" />,
+      active: false,
+      onClick: () => {
+        document.getElementById('scam-quiz-panel')?.scrollIntoView({ behavior: 'smooth' });
       },
     },
     {
@@ -582,6 +592,11 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
             {/* ── Victim Rescue Guidance (always accessible) ── */}
             <div className="mt-6">
               <VictimRescuePanel />
+            </div>
+
+            {/* ── Scam Awareness Quiz (10-question sets + Share) ── */}
+            <div className="mt-6">
+              <ScamQuizPanel />
             </div>
 
             {/* Mobile Risk Gauge — clean full-width fit without shrink clipping */}
