@@ -222,8 +222,8 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
           <div className="flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
             {/* Logo in Sidebar */}
             <div className="flex items-center gap-3 px-1 py-1">
-              <div className="size-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-lg shrink-0 shadow-[0_0_12px_rgba(0,240,255,0.15)]">
-                🛡️
+              <div className="size-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center p-1 shrink-0 shadow-[0_0_12px_rgba(0,240,255,0.15)]">
+                <img src="/favicon.svg" alt="FraudFlare AI" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col whitespace-pre overflow-hidden">
                 <span className="text-base font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 to-zinc-200 bg-clip-text text-transparent font-sans">
@@ -287,7 +287,7 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
           >
             {/* Header left */}
             <div className="flex items-center gap-3">
-              <span className="text-xl sm:text-2xl md:hidden" aria-hidden>🛡️</span>
+              <img src="/favicon.svg" alt="FraudFlare AI" className="size-7 md:hidden shrink-0" />
               <div>
                 <span className="text-sm sm:text-base font-bold text-zinc-100 tracking-tight">
                   {lang === 'hi' ? 'FraudFlare AI — डिजिटल स्कैम सुरक्षा' : 'FraudFlare AI — Detect. Explain. Defend.'}

@@ -175,10 +175,10 @@ export function ScannerInput({
           <div className="flex max-sm:flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div
-                className="flex items-center justify-center shrink-0 w-10 h-10 rounded-xl text-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-400"
+                className="flex items-center justify-center shrink-0 w-10 h-10 rounded-xl p-1.5 bg-cyan-500/10 border border-cyan-500/25"
                 aria-hidden
               >
-                🛡️
+                <img src="/favicon.svg" alt="" className="w-full h-full object-contain" />
               </div>
               <div>
                 <h2 className="text-base sm:text-lg font-bold text-slate-100 m-0 tracking-tight">

@@ -118,7 +118,7 @@ export const MobileSidebar = ({
       {...props}
     >
       <div className="flex items-center gap-2">
-        <span className="text-xl" aria-hidden>🛡️</span>
+        <img src="/favicon.svg" alt="FraudFlare AI" className="size-6 shrink-0" />
         <span className="font-bold text-sm bg-gradient-to-r from-cyan-400 to-slate-200 bg-clip-text text-transparent">
           FraudFlare AI
         </span>
