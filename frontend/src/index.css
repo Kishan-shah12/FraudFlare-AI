@@ -193,3 +193,108 @@ body {
 ::-webkit-scrollbar-track { background: #F8FAFC; }
 ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ── FraudFlare AI Dashboard Light Mode ────────────────────── */
+.fraudflare-light {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+.fraudflare-light .bg-black,
+.fraudflare-light .bg-black\/80,
+.fraudflare-light .bg-black\/40 {
+  background-color: #F8FAFC !important;
+}
+
+.fraudflare-light nav.sticky {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: #E2E8F0 !important;
+}
+
+.fraudflare-light footer {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+}
+
+.fraudflare-light .bg-zinc-950,
+.fraudflare-light .bg-zinc-900,
+.fraudflare-light .bg-slate-900\/85,
+.fraudflare-light .bg-slate-900\/80,
+.fraudflare-light .bg-slate-900\/90,
+.fraudflare-light .bg-slate-950\/75,
+.fraudflare-light .bg-slate-950\/70,
+.fraudflare-light .bg-slate-950\/60 {
+  background-color: #FFFFFF !important;
+}
+
+.fraudflare-light .bg-slate-800,
+.fraudflare-light .bg-slate-800\/60 {
+  background-color: #F1F5F9 !important;
+}
+
+.fraudflare-light .border-slate-800,
+.fraudflare-light .border-slate-800\/90,
+.fraudflare-light .border-slate-700,
+.fraudflare-light .border-slate-700\/80,
+.fraudflare-light .border-slate-700\/60,
+.fraudflare-light .border-white\/\[0\.06\],
+.fraudflare-light .border-white\/\[0\.08\],
+.fraudflare-light .border-white\/\[0\.12\] {
+  border-color: #E2E8F0 !important;
+}
+
+.fraudflare-light .text-zinc-100,
+.fraudflare-light .text-slate-100,
+.fraudflare-light .text-zinc-200,
+.fraudflare-light .text-slate-200 {
+  color: #0F172A !important;
+}
+
+.fraudflare-light .text-zinc-300,
+.fraudflare-light .text-slate-300 {
+  color: #334155 !important;
+}
+
+.fraudflare-light .text-zinc-400,
+.fraudflare-light .text-slate-400,
+.fraudflare-light .text-zinc-500,
+.fraudflare-light .text-slate-500 {
+  color: #475569 !important;
+}
+
+.fraudflare-light .text-cyan-400,
+.fraudflare-light .text-cyan-300 {
+  color: #0284C7 !important;
+}
+
+.fraudflare-light .text-emerald-400,
+.fraudflare-light .text-emerald-300,
+.fraudflare-light .text-emerald-200\/90 {
+  color: #047857 !important;
+}
+
+.fraudflare-light .text-amber-300,
+.fraudflare-light .text-amber-400 {
+  color: #B45309 !important;
+}
+
+.fraudflare-light .text-rose-300,
+.fraudflare-light .text-rose-400 {
+  color: #BE123C !important;
+}
+
+.fraudflare-light .text-indigo-300 {
+  color: #4338CA !important;
+}
+
+.fraudflare-light h1.bg-gradient-to-r {
+  background-image: linear-gradient(to right, #0F172A, #1D4ED8, #334155) !important;
+}
+
+.fraudflare-light textarea,
+.fraudflare-light input,
+.fraudflare-light select {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}

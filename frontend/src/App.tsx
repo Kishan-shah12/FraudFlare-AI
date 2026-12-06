@@ -5,7 +5,7 @@
 
 import './index.css';
 import { useState, useEffect } from 'react';
-import { LayoutDashboard, Shield, FileText, Settings, Activity, Radio, LifeBuoy, Dna } from 'lucide-react';
+import { LayoutDashboard, Shield, FileText, Settings, Activity, Radio, LifeBuoy, Dna, Sun, Moon } from 'lucide-react';
 import { Sidebar, SidebarBody, SidebarLink, type Links } from './components/ui/sidebar';
 import { BentoGrid, BentoGridItem } from './components/ui/bento-grid';
 import { getUiTreatment, checkBackendHealth } from './lib/api';
@@ -75,6 +75,23 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
   const [showModal,  setShowModal]  = useState(false);
   const [scanCount,  setScanCount]  = useState(0);
   const [lang,       setLang]       = useState<Language>('en');
+  const [theme,      setTheme]      = useState<'dark' | 'light'>(() => {
+    try {
+      return localStorage.getItem('fraudflare_theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('fraudflare_theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
 
   useEffect(() => {
     document.title = 'FraudFlare AI — Detect. Explain. Defend.';
@@ -196,7 +213,9 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
   // ── Layout ────────────────────────────────────────────────
 
   return (
-    <div className="flex flex-col md:flex-row bg-black w-full min-h-screen text-zinc-100 overflow-x-hidden font-sans">
+    <div className={`flex flex-col md:flex-row w-full min-h-screen overflow-x-hidden font-sans transition-colors duration-200 ${
+      theme === 'light' ? 'fraudflare-light bg-slate-50 text-slate-900' : 'bg-black text-zinc-100'
+    }`}>
       {/* ── Aceternity Sidebar ── */}
       <Sidebar open={open} setOpen={setOpen}>
         <SidebarBody className="justify-between gap-10">
@@ -286,8 +305,25 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
               </div>
             </div>
 
-            {/* Header right — lang toggle + scan counter + status */}
-            <div className="flex items-center gap-2.5 sm:gap-4 max-sm:w-full max-sm:justify-between">
+            {/* Header right — theme toggle + lang toggle + scan counter + status */}
+            <div className="flex items-center gap-2.5 sm:gap-3 max-sm:w-full max-sm:justify-between flex-wrap">
+              {/* Light / Dark Mode Toggle */}
+              <button
+                id="theme-toggle-btn"
+                type="button"
+                onClick={() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')}
+                aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full cursor-pointer transition-all duration-200 text-xs font-semibold font-sans border ${
+                  theme === 'light'
+                    ? 'text-slate-700 bg-white border-slate-300 hover:bg-slate-100 shadow-xs'
+                    : 'text-amber-300 bg-amber-500/10 border-amber-500/25 hover:bg-amber-500/20'
+                }`}
+              >
+                {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                <span>{theme === 'dark' ? (lang === 'hi' ? 'लाइट' : 'Light') : (lang === 'hi' ? 'डार्क' : 'Dark')}</span>
+              </button>
+
               {/* Language Toggle */}
               <button
                 id="lang-toggle-btn"
