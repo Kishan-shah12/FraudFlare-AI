@@ -254,7 +254,7 @@ export function ScannerInput({
                 onChange={(e) => setSender(e.target.value)}
                 disabled={isDisabled}
                 placeholder="e.g. +919876543210, VM-SBIINB, or support@domain.com"
-                className="w-full px-3.5 py-2 rounded-lg bg-slate-950/70 border border-slate-700/80 text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 font-mono focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
+                className="w-full px-3.5 py-2.5 sm:py-2 rounded-lg bg-slate-950/70 border border-slate-700/80 text-sm text-slate-100 placeholder:text-slate-500 font-mono focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
               />
             </div>
 
@@ -267,7 +267,7 @@ export function ScannerInput({
                 value={channel}
                 onChange={(e) => setChannel(e.target.value as Channel)}
                 disabled={isDisabled}
-                className="w-full px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-700/80 text-xs sm:text-sm text-slate-100 font-mono focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
+                className="w-full px-3 py-2.5 sm:py-2 rounded-lg bg-slate-950/70 border border-slate-700/80 text-sm text-slate-100 font-mono focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
               >
                 <option value="sms">SMS</option>
                 <option value="whatsapp">WhatsApp</option>
@@ -331,7 +331,7 @@ export function ScannerInput({
 
           {/* ── Action Row ────────────────────────────────────── */}
           <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-800">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between sm:justify-start gap-2 flex-wrap">
               <Button
                 id="scanner-clear-btn"
                 type="button"

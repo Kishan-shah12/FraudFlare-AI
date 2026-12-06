@@ -283,22 +283,21 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
         <div className="relative z-10 flex-1 flex flex-col min-w-0">
           {/* ── Top Bar ── */}
           <nav
-            className="sticky top-0 z-30 flex max-sm:flex-col max-sm:items-start max-sm:h-auto max-sm:py-3 max-sm:gap-2.5 sm:flex-row items-center justify-between px-4 sm:px-8 sm:h-[64px] bg-black/80 backdrop-blur-md border-b border-white/[0.06] mobile-header-stack"
+            className="sm:sticky sm:top-0 z-30 flex max-sm:flex-col max-sm:items-start max-sm:h-auto max-sm:py-2.5 max-sm:gap-2 sm:flex-row items-center justify-between px-3.5 sm:px-8 sm:h-[64px] bg-black/80 backdrop-blur-md border-b border-white/[0.06] mobile-header-stack"
           >
             {/* Header left */}
-            <div className="flex items-center gap-3">
-              <img src="/favicon.svg" alt="FraudFlare AI" className="size-7 md:hidden shrink-0" />
-              <div>
-                <span className="text-sm sm:text-base font-bold text-zinc-100 tracking-tight">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+                <span className="text-sm sm:text-base font-bold text-zinc-100 tracking-tight leading-snug">
                   {lang === 'hi' ? 'FraudFlare AI — डिजिटल स्कैम सुरक्षा' : 'FraudFlare AI — Detect. Explain. Defend.'}
                 </span>
                 {scanSource === 'LIVE_BACKEND' && (
-                  <span className="ml-2 text-[10px] font-mono text-emerald-300 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30">
+                  <span className="text-[10px] font-mono text-emerald-300 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 whitespace-nowrap">
                     LIVE BACKEND
                   </span>
                 )}
                 {scanSource === 'SIMULATED_DEMO' && (
-                  <span className="ml-2 text-[10px] font-mono text-amber-300 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30">
+                  <span className="text-[10px] font-mono text-amber-300 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 whitespace-nowrap">
                     SIMULATED DEMO
                   </span>
                 )}
@@ -306,7 +305,7 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
             </div>
 
             {/* Header right — theme toggle + lang toggle + scan counter + status */}
-            <div className="flex items-center gap-2.5 sm:gap-3 max-sm:w-full max-sm:justify-between flex-wrap">
+            <div className="flex items-center gap-2 sm:gap-3 max-sm:w-full max-sm:justify-start flex-wrap">
               {/* Light / Dark Mode Toggle */}
               <button
                 id="theme-toggle-btn"
@@ -373,17 +372,17 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
           </nav>
 
           {/* ── Page body ── */}
-          <main className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-20 relative z-10 flex-1">
+          <main className="max-w-[1280px] w-full mx-auto px-3.5 sm:px-6 pt-5 sm:pt-8 pb-16 sm:pb-20 relative z-10 flex-1">
             {/* Hero tag line */}
             <div className="text-center mb-6 sm:mb-8">
-              <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs mb-3 font-mono font-semibold tracking-wide text-cyan-400 bg-cyan-500/8 border border-cyan-500/20">
+              <p className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-xs mb-3 font-mono font-semibold tracking-wide text-cyan-400 bg-cyan-500/8 border border-cyan-500/20">
                 <span aria-hidden>▸</span>
                 {lang === 'hi' ? 'AI-संचालित डिजिटल स्कैम पहचान और रोकथाम' : 'FraudFlare AI · Detect. Explain. Defend.'}
               </p>
-              <h1 className="text-[clamp(24px,4.5vw,40px)] font-extrabold mb-2.5 leading-[1.15] tracking-tight bg-gradient-to-r from-slate-100 via-cyan-200 to-slate-400 bg-clip-text text-transparent font-sans">
+              <h1 className="text-2xl sm:text-[clamp(24px,4.5vw,40px)] font-extrabold mb-2.5 leading-[1.2] sm:leading-[1.15] tracking-tight bg-gradient-to-r from-slate-100 via-cyan-200 to-slate-400 bg-clip-text text-transparent font-sans">
                 {lang === 'hi' ? <>डिजिटल स्कैम पहचानें,<br />समझें और सुरक्षित रहें</> : <>AI-Powered Digital Scam<br />Detection &amp; Prevention</>}
               </h1>
-              <p className="text-xs sm:text-sm mx-auto max-w-[640px] text-slate-400 font-sans leading-relaxed">
+              <p className="text-sm mx-auto max-w-[640px] text-slate-400 font-sans leading-relaxed px-1 sm:px-0">
                 {lang === 'hi'
                   ? 'संदिग्ध संदेश, फर्जी लिंक, प्रतिरूपण, नकली नौकरी/निवेश ऑफ़र और सोशल-इंजीनियरिंग हमलों की पहचान करें।'
                   : 'Identifies suspicious messages, fraudulent URLs, impersonation, fake offers, phishing attempts and social-engineering attacks — explains the evidence and guides safer decisions.'}
@@ -585,12 +584,10 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
               <VictimRescuePanel />
             </div>
 
-            {/* Mobile Risk Gauge — scaled down for mobile screens */}
+            {/* Mobile Risk Gauge — clean full-width fit without shrink clipping */}
             {result && (
-              <div className="block sm:hidden mt-4 flex justify-center w-full overflow-hidden">
-                <div className="transform scale-85 origin-center mobile-gauge-scale w-full flex justify-center">
-                  <RiskGauge result={result} isLoading={isLoading} />
-                </div>
+              <div className="block sm:hidden mt-4 w-full max-w-sm mx-auto">
+                <RiskGauge result={result} isLoading={isLoading} />
               </div>
             )}
 

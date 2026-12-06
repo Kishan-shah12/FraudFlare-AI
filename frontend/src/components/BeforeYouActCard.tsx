@@ -92,9 +92,9 @@ export function BeforeYouActCard({
           <p className="text-sm font-semibold text-slate-100 mb-2">{verdictText}</p>
           <ul className="space-y-1.5 m-0 p-0 list-none">
             {evidencePoints.map((pt, i) => (
-              <li key={i} className="text-xs text-slate-300 flex items-start gap-2">
-                <span className="text-cyan-400 mt-0.5">•</span>
-                <span>{pt}</span>
+              <li key={i} className="text-xs sm:text-xs text-slate-300 flex items-start gap-2 break-words">
+                <span className="text-cyan-400 mt-0.5 shrink-0">•</span>
+                <span className="min-w-0 break-words">{pt}</span>
               </li>
             ))}
           </ul>

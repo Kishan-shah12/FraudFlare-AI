@@ -55,11 +55,11 @@ export function ScamDnaPanel({ scamDna }: ScamDnaPanelProps) {
               { label: '4. Potential Victim Loss', value: attack_sequence.potential_victim_loss, color: 'border-rose-500/30 bg-rose-500/5 text-rose-300' },
             ].map((step, idx) => (
               <div key={step.label} className="flex items-center gap-2">
-                <div className={`flex-1 h-full rounded-lg border p-3 ${step.color}`}>
-                  <p className="text-[10px] font-mono uppercase tracking-wider opacity-80 mb-1 font-bold">
+                <div className={`flex-1 h-full rounded-lg border p-3 min-w-0 ${step.color}`}>
+                  <p className="text-[11px] sm:text-[10px] font-mono uppercase tracking-wider opacity-80 mb-1 font-bold">
                     {step.label}
                   </p>
-                  <p className="text-xs text-slate-200 leading-snug m-0">
+                  <p className="text-xs sm:text-xs text-slate-200 leading-snug m-0 break-words">
                     {step.value}
                   </p>
                 </div>
