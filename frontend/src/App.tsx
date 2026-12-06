@@ -603,7 +603,7 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
 
             {/* ── Victim Rescue Guidance (always accessible) ── */}
             <div className="mt-6">
-              <VictimRescuePanel />
+              <VictimRescuePanel scanResult={result} />
             </div>
 
             {/* ── Scam Awareness Quiz (10-question sets + Share) ── */}

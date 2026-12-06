@@ -6,9 +6,10 @@
 //  and live scam complaint filing without collecting OTPs/passwords.
 // ────────────────────────────────────────────────────────────
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { LifeBuoy, PhoneCall, ExternalLink, Lock, Flag, CheckCircle2, AlertCircle } from 'lucide-react';
 import { submitScamReport } from '../lib/api';
+import type { ScanResponse } from '../lib/types';
 
 type IncidentType = 'clicked_link' | 'shared_otp' | 'transferred_money' | 'installed_app';
 
@@ -61,17 +62,52 @@ const RESCUE_GUIDES: RescueGuide[] = [
   },
 ];
 
-export function VictimRescuePanel() {
+interface VictimRescuePanelProps {
+  scanResult?: ScanResponse | null;
+}
+
+export function VictimRescuePanel({ scanResult = null }: VictimRescuePanelProps) {
   const [selected, setSelected] = useState<IncidentType>('transferred_money');
   const activeGuide = RESCUE_GUIDES.find((g) => g.id === selected) ?? RESCUE_GUIDES[0];
 
-  // Direct Scam Complaint / Report Form
+  // Direct Scam Complaint / Report Form (auto-filled from latest scan, editable by user)
   const [reportTarget, setReportTarget] = useState('');
   const [reportType, setReportType] = useState('bank_kyc_scam');
   const [reportDetails, setReportDetails] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [reportSuccess, setReportSuccess] = useState<string | null>(null);
   const [reportError, setReportError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!scanResult) return;
+    const urlTarget = scanResult.audit_trail?.url_analysis?.url_analyzed;
+    const senderTarget = scanResult.audit_trail?.sender_analysis?.sender_analyzed;
+    const autoTarget = urlTarget || senderTarget || '';
+    if (autoTarget) setReportTarget(autoTarget);
+
+    const intent = scanResult.audit_trail?.intent_analysis?.detected_intent;
+    if (intent === 'KYC_VERIFICATION' || intent === 'OTP_HARVEST') {
+      setReportType('bank_kyc_scam');
+    } else if (intent === 'LOTTERY_REWARD') {
+      setReportType('fake_job_lottery');
+    } else if (intent === 'FINANCIAL_EXTORTION') {
+      setReportType('digital_arrest');
+    } else if (urlTarget) {
+      setReportType('phishing_url');
+    }
+
+    const tactics = scanResult.scam_dna?.detected_tactics?.map((t) => t.tactic).join(', ');
+    const summaryLines = [
+      `Scan Verdict: ${scanResult.verdict} (Risk Score: ${scanResult.overall_risk_score}/100 - ${scanResult.risk_tier})`,
+      tactics ? `Detected Tactics: ${tactics}` : null,
+      scanResult.reasons?.[0] ? `Key Evidence: ${scanResult.reasons[0]}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    setReportDetails(summaryLines.slice(0, 1000));
+    setReportSuccess(null);
+    setReportError(null);
+  }, [scanResult]);
 
   const handleReportSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -192,11 +228,18 @@ export function VictimRescuePanel() {
         onSubmit={handleReportSubmit}
         className="rounded-xl bg-slate-950/75 border border-slate-800 p-4 space-y-3"
       >
-        <div className="flex items-center gap-2">
-          <Flag className="w-4 h-4 text-amber-400 shrink-0" />
-          <h4 className="text-xs sm:text-sm font-bold text-slate-100 m-0">
-            File a Scam Report Directly
-          </h4>
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex items-center gap-2">
+            <Flag className="w-4 h-4 text-amber-400 shrink-0" />
+            <h4 className="text-xs sm:text-sm font-bold text-slate-100 m-0">
+              File a Scam Report Directly
+            </h4>
+          </div>
+          {scanResult && (
+            <span className="text-[11px] font-mono text-cyan-300">
+              Auto-filled from latest scan (editable)
+            </span>
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

@@ -165,33 +165,6 @@ const SCREENSHOT_PRESETS = [
   },
 ];
 
-const VOICE_PRESETS = [
-  {
-    id: 'vc-digital-arrest',
-    label: '🚔 Digital Arrest CBI Call',
-    sender: '+917788990011',
-    filename: 'digital-arrest-call.wav',
-    transcript:
-      'Hello, I am calling from CBI Cyber Crime Cell. A parcel with illegal items was seized in your name. You are under Digital Arrest—stay on video call and transfer ₹50,000 bail immediately.',
-  },
-  {
-    id: 'vc-bank-otp',
-    label: '🏦 Fake Bank KYC Call',
-    sender: '+919876543210',
-    filename: 'fake-bank-kyc-call.wav',
-    transcript:
-      'Sir, your SBI debit card and netbanking will be blocked in 2 hours. Tell me the 6-digit OTP sent to your phone right now to complete your KYC.',
-  },
-  {
-    id: 'vc-electricity',
-    label: '⚡ Electricity Disconnection Call',
-    sender: '+919812345678',
-    filename: 'electricity-threat-call.wav',
-    transcript:
-      'Your electricity meter will be disconnected tonight at 9:30 PM because your last bill is pending. Pay ₹2,450 immediately via UPI or download AnyDesk.',
-  },
-];
-
 function createSampleScreenshotFile(lines: string[], filename: string): Promise<File> {
   return new Promise((resolve) => {
     const canvas = document.createElement('canvas');
@@ -214,35 +187,6 @@ function createSampleScreenshotFile(lines: string[], filename: string): Promise<
       resolve(new File([blob ?? new Blob()], filename, { type: 'image/png' }));
     }, 'image/png');
   });
-}
-
-function createSampleWavFile(filename: string): File {
-  // Valid 1-second 8kHz mono PCM WAV with subtle audible tone
-  const sampleRate = 8000;
-  const numSamples = sampleRate;
-  const buffer = new ArrayBuffer(44 + numSamples * 2);
-  const view = new DataView(buffer);
-  const writeStr = (offset: number, str: string) => {
-    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-  };
-  writeStr(0, 'RIFF');
-  view.setUint32(4, 36 + numSamples * 2, true);
-  writeStr(8, 'WAVE');
-  writeStr(12, 'fmt ');
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, 1, true);
-  view.setUint32(24, sampleRate, true);
-  view.setUint32(28, sampleRate * 2, true);
-  view.setUint16(32, 2, true);
-  view.setUint16(34, 16, true);
-  writeStr(36, 'data');
-  view.setUint32(40, numSamples * 2, true);
-  for (let i = 0; i < numSamples; i++) {
-    const sample = Math.sin((2 * Math.PI * 440 * i) / sampleRate) * 0.12;
-    view.setInt16(44 + i * 2, sample * 32767, true);
-  }
-  return new File([buffer], filename, { type: 'audio/wav' });
 }
 
 type InputMode = 'text' | 'screenshot' | 'voice';
@@ -461,16 +405,6 @@ export function ScannerInput({
     setChannel(preset.channel);
     if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
     setImagePreviewUrl(URL.createObjectURL(file));
-  };
-
-  const loadVoicePreset = (preset: (typeof VOICE_PRESETS)[number]) => {
-    const wav = createSampleWavFile(preset.filename);
-    setAudioFile(wav);
-    setCallTranscript(preset.transcript);
-    setSender(preset.sender);
-    setRecordingError(null);
-    if (audioPreviewUrl) URL.revokeObjectURL(audioPreviewUrl);
-    setAudioPreviewUrl(URL.createObjectURL(wav));
   };
 
   const handleClear = () => {
@@ -763,26 +697,6 @@ export function ScannerInput({
           {/* ── Mode 3: Voice / Call Recording ───────────────── */}
           {inputMode === 'voice' && (
             <div className="space-y-3">
-              <div>
-                <p className="text-[11px] mb-2 text-slate-400 uppercase font-bold tracking-wider">
-                  Example Voice Call Clips
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {VOICE_PRESETS.map((vp) => (
-                    <Button
-                      key={vp.id}
-                      type="button"
-                      variant="secondary"
-                      size="sm"
-                      disabled={isDisabled || isRecording}
-                      onClick={() => loadVoicePreset(vp)}
-                      className="text-xs bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/60 cursor-pointer"
-                    >
-                      {vp.label}
-                    </Button>
-                  ))}
-                </div>
-              </div>
               <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div>
