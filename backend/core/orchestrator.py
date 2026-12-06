@@ -1,5 +1,5 @@
 # ============================================================
-# OWNER: VANSH
+# OWNER: Kishan Sah
 # FILE: backend/core/orchestrator.py
 # PURPOSE: Parallel Multimodal Agent Pipeline Orchestrator
 #          - Phase 1 & 2: Smart Modality Router (Text, Vision, Document)

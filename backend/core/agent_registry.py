@@ -1,5 +1,5 @@
 # ============================================================
-# OWNER: VANSH
+# OWNER: Kishan Sah
 # FILE: backend/core/agent_registry.py
 # PURPOSE: Environment Key Checker & Agent Registry
 #          Disables agents or flags fallback mode when keys are missing (PRD §8)

@@ -1,5 +1,5 @@
 # ============================================================
-# OWNER: VANSH
+# OWNER: Kishan Sah
 # FILE: backend/main.py
 # PURPOSE: FastAPI Application Entrypoint with GIGW 3.0 Compliance,
 #          Startup Agent Key Verification, SlowAPI Rate Limiting,

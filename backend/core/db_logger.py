@@ -1,5 +1,5 @@
 # ============================================================
-# OWNER: VANSH
+# OWNER: Kishan Sah
 # FILE: backend/core/db_logger.py
 # PURPOSE: Async Dual-Engine Audit & Crowdsourced Scam Database
 #          Supports Supabase Postgres (scans, reports, audit) with

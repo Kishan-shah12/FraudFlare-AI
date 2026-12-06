@@ -1,5 +1,5 @@
 # ============================================================
-# OWNER: VANSH
+# OWNER: Kishan Sah
 # FILE: backend/core/limiter.py
 # PURPOSE: Configurable Rate Limiting Controller (PRD §8 & §9)
 # ============================================================
