@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  ScamQuizPanel Component
 //  Interactive 10-question Scam vs. Not Scam Quiz across

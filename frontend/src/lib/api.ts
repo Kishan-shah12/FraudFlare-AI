@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  Live API Client
 //  POST /api/v1/scan  →  ScanResponse

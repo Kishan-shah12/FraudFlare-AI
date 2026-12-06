@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  Master Mock Data (Offline Demo)
 //  Comprehensive mock JSON for scan results, threat flags,

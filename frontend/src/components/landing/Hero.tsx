@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ─────────────────────────────────────────────────────────────
 //  FraudFlare AI Enterprise Landing · Hero Section
 //  Strictly matched to Stitch screen projects/1873559564137532359

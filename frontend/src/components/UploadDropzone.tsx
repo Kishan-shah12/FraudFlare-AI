@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  UploadDropzone Component
 //  Drag-and-drop file upload with strict frontend validation:

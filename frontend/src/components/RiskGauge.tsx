@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  RiskGauge Component
 //  Animated 0–100 semi-circle speedometer with tier coloring

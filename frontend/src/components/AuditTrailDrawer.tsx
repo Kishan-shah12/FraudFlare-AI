@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  AuditTrailDrawer Component
 //  URL Intelligence, Sender Intelligence, Intent Intelligence + Live Audit Feed

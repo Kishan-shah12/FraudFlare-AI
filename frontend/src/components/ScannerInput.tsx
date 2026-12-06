@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  ScannerInput Component
 //  Supports:
@@ -59,6 +61,46 @@ const PRESETS: Preset[] = [
       content: 'Your electricity connection will be disconnected tonight. Call this personal mobile number immediately to pay the pending bill.',
       sender: '+919812345678',
       channel: 'sms',
+    },
+  },
+  {
+    id: 'fake-delivery',
+    label: 'Fake Delivery',
+    icon: '📦',
+    payload: {
+      content: 'Your India Post international parcel is held at customs. Pay ₹49 clearance fee immediately at https://indiapost-track.top or it will be returned.',
+      sender: '+919844556677',
+      channel: 'sms',
+    },
+  },
+  {
+    id: 'lottery-prize',
+    label: 'Lottery & Prize',
+    icon: '🎁',
+    payload: {
+      content: 'Congratulations! You won ₹25,00,000 in the KBC Lucky Draw! Pay ₹4,500 processing fee within 2 hours to claim your prize.',
+      sender: '+919123456780',
+      channel: 'whatsapp',
+    },
+  },
+  {
+    id: 'investment-crypto',
+    label: 'Investment & Crypto',
+    icon: '📈',
+    payload: {
+      content: 'VIP Crypto & Stock Signal Group: Guaranteed 300% profit in 7 days! Deposit ₹10,000 minimum via UPI now to double your money.',
+      sender: '+918999112233',
+      channel: 'whatsapp',
+    },
+  },
+  {
+    id: 'digital-arrest',
+    label: 'Digital Arrest',
+    icon: '🚔',
+    payload: {
+      content: 'CBI Cyber Crime Notice: A parcel with illegal items was seized in your name. You are under Digital Arrest—stay on WhatsApp video call or transfer ₹50,000 bail immediately.',
+      sender: '+917788990011',
+      channel: 'whatsapp',
     },
   },
   {

@@ -1,6 +1,7 @@
 """
 FraudFlare AI - Verdict & Recommendation Generator
-Owner: AVIKA
+Owner: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 Generates human-readable, explainable scam verdicts and actionable intervention advisories.
 Includes the 1930 Cyber Cell Complaint Generator for cybercrime.gov.in / NCRP portal.
 """

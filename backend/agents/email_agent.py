@@ -27,7 +27,8 @@ Responsibilities:
    - Urgent panic, extortion, invoice bait, and credential harvesting keywords.
    - Embedded URLs and raw-IP hosts.
 
-Author : AVNI — Sender Identity, Telecom & Email Intelligence
+Author : Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 Module : PhishLens v1.0 (Deep SPF/DKIM/DMARC Forensic Parser)
 """
 

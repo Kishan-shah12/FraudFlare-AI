@@ -1,5 +1,6 @@
 # ============================================================
-# OWNER: AVIKA
+# OWNER: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 # FILE: backend/core/scoring_engine.py
 # PURPOSE: Risk Scoring & Verdict Engine
 #   - Aggregates UrlAgentResult + SenderAgentResult + IntentAgentResult

@@ -1,5 +1,6 @@
 # ============================================================
-# OWNER: Kishan Sah & ATHARV
+# OWNER: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 # FILE: backend/agents/osint_agent.py
 # PURPOSE: Parallel OSINT Past History Search Agent for FraudFlare AI
 #          Multi-Source Intelligence:

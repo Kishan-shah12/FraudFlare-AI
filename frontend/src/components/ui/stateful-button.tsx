@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  StatefulButton Component
 //  Handles Idle, Loading, Success states with Cyberpunk Glow & Animated Border

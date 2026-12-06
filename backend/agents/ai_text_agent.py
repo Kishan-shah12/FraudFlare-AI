@@ -8,7 +8,8 @@ Responsibilities:
 2. Analyze sentence structure predictability, uniform perplexity, and AI templates.
 3. Output probability score (0.0 to 1.0) and risk flags.
 
-Author  : VIKAS — NLP & Psycholinguistic AI
+Author  : Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 Module  : PhishLens v2.0
 """
 

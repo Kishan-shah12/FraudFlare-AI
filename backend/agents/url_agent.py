@@ -16,7 +16,8 @@ Optimisations (v2):
     TLD reputation scoring with a configurable penalty — no unhandled
     exceptions ever propagate.
 
-Author : Atharv (URL Agent team)
+Author : Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 """
 
 from __future__ import annotations

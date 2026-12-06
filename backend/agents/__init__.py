@@ -1,3 +1,5 @@
+# OWNER: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 # agents package
 from agents.url_agent import analyze_url
 from agents.sender_agent import analyze_sender

@@ -18,7 +18,8 @@ Responsibilities:
 3. High-concurrency async resolution via asyncio:
    - Fast, non-blocking lookup suitable for asyncio.gather fan-out across multiple phone numbers.
 
-Author : AVNI — Sender Identity, Telecom & Email Intelligence
+Author : Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 Module : PhishLens v1.0 (Truecaller / OSINT Registry)
 """
 

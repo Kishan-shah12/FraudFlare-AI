@@ -2,7 +2,8 @@
 backend/scripts/refresh_dlt_registry.py
 ----------------------------------------
 DLT Registry Nightly Refresh & NNP Prefix Mismatch Detector.
-Author  : AVNI - Sender Identity & TRAI DLT Agent
+Author  : Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 Module  : PhishLens v1.0 (Sprint 2)
 """
 from __future__ import annotations

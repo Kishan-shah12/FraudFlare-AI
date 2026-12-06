@@ -2,7 +2,8 @@
 backend/agents/qr_shield.py
 ---------------------------
 QR Pre-Payment Shield for PhishLens (ScamShield AI).
-Owner: AVIKA (Scoring Engine & Vision Lead)
+Owner: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 
 Responsibilities:
 1. Parse and validate UPI QR code payment payloads (upi://pay?...).

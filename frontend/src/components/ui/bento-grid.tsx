@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI · Aceternity-style Bento Grid
 //  Minimal dark aesthetic — thin borders, ambient glows

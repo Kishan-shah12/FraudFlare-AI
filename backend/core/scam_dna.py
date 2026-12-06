@@ -1,3 +1,5 @@
+# OWNER: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 """
 FraudFlare AI — Scam DNA Engine
 Derives explainable psychological & tactical attack breakdown from existing

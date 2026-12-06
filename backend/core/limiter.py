@@ -1,5 +1,6 @@
 # ============================================================
 # OWNER: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 # FILE: backend/core/limiter.py
 # PURPOSE: Configurable Rate Limiting Controller (PRD §8 & §9)
 # ============================================================

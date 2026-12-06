@@ -1,6 +1,7 @@
 """
 PhishLens (ScamShield AI) — Evaluation Benchmark Runner (PRD Section 10)
-Owner: AVIKA (Risk Scoring Engine & Evaluation Lead)
+Owner: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 
 Evaluates the multi-agent detection pipeline against the 60-message curated benchmark
 dataset (35 Indian scam payloads, 25 benign messages).

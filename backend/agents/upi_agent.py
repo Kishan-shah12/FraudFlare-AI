@@ -20,7 +20,8 @@ Responsibilities
    resolves to a personal PSP of Bank Y (or a fintech handle), flag as HIGH RISK.
 5. Return a fully-populated UpiAgentResult. NEVER raise an unhandled exception.
 
-Author  : AVNI — Sender Identity & UPI Vector Validation
+Author  : Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 Module  : PhishLens v1.0
 """
 

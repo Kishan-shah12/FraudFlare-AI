@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 

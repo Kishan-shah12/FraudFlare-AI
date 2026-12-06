@@ -1,5 +1,6 @@
 # ============================================================
 # OWNER: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 # FILE: backend/core/upload_validator.py
 # PURPOSE: Upload Hardening: Magic-Byte Signature Verification
 #          and Strict File Size Enforcement (GIGW 3.0 / CERT-In)

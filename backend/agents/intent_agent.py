@@ -1,5 +1,6 @@
 # ============================================================
-# OWNER: VIKAS
+# OWNER: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 # FILE: backend/agents/intent_agent.py
 # PURPOSE: LLM Psycholinguistic Intent Analysis Agent (Day 1, 2, 3 & Day 4)
 #   - Detects psychological manipulation (urgency, fear, coercion)

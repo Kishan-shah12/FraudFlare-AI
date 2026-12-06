@@ -1,3 +1,5 @@
+# OWNER: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 from shared.models import (
     ScanRequest,
     ScanResponse,

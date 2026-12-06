@@ -12,7 +12,8 @@ Responsibilities:
    - Extracts embedded text, UPI VPAs, and phone numbers from screenshots.
 3. Outputs VisionAnalysisResult with morphing score and tampering flags.
 
-Author  : ATHARV & VANSH — Vision AI Vector
+Author  : Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 Module  : PhishLens v2.0
 """
 

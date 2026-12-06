@@ -14,7 +14,8 @@ Responsibilities:
 5. Flag impersonation when institutional claims (e.g. "SBI", "HDFC", "Electricity Dept")
    resolve to individual personal or mule bank accounts.
 
-Author  : AVNI — Sender Identity, Email & UPI Intelligence
+Author  : Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 Module  : PhishLens v1.0
 """
 

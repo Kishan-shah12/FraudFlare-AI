@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  GlowingEffect Component
 //  Futuristic mouse-tracking & ambient Cyberpunk glow wrapper

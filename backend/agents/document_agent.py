@@ -1,3 +1,5 @@
+# OWNER: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 """
 backend.agents.document_agent — Document Intelligence & ID Tampering Detection for PhishLens.
 

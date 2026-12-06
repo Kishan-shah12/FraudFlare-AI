@@ -12,7 +12,8 @@ Provides three primary extractors:
    variants commonly found in OCR / PDF / threat-intel feeds
    (e.g. ``hxxps://``, ``[.]``, ``[://]``).
 
-Author: Atharv (URL Agent team)
+Author: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 """
 
 from __future__ import annotations

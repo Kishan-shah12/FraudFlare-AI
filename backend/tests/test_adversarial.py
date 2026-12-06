@@ -1,3 +1,5 @@
+# OWNER: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 """
 PhishLens - Adversarial Edge Case & Evasion Resistance Tests (Task 2)
 Tests adversarial evasion tactics:

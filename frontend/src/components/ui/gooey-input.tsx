@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  GooeyInput Component
 //  Textarea with fluid/gooey focus animation & Pointer Highlight

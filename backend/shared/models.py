@@ -1,3 +1,5 @@
+# OWNER: Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 """
 PhishLens - Shared Data Models (Single Source of Truth)
 Every agent and pipeline component MUST import types from this module.

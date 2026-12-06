@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI · AnimatedNumber — Framer Motion count-up
 //  Reusable stat counter with spring animation

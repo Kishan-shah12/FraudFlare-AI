@@ -1,9 +1,9 @@
 ================================================================================
-PHISHLENS (SCAMSHIELD AI) — CONSOLIDATED IMPROVEMENT ROADMAP
+FraudFlare-AI  — CONSOLIDATED IMPROVEMENT ROADMAP
 ================================================================================
 
-Project: PhishLens (ScamShield AI)
-Goal: Strengthen PhishLens as a fast, explainable, multi-agent
+Project: FraudFlare-AI 
+Goal: Strengthen FraudFlare-AI as a fast, explainable, multi-agent
       pre-transaction fraud interception system.
 
 This document combines:

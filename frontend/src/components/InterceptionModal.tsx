@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  InterceptionModal Component
 //  Full-screen hard-block for CRITICAL risk tier + Bilingual

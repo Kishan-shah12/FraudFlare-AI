@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  ScamDnaPanel Component
 //  "Scam DNA — Understand the Attack Behind the Message"

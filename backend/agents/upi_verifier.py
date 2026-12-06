@@ -12,7 +12,8 @@ Provides:
 Evidence items from this module explicitly carry `provider: "SANDBOX_MOCK"`
 (or "RAPIDAPI") so the frontend can display appropriate "Simulated" badges.
 
-Author  : AVNI — Sender Identity, Email & UPI Intelligence
+Author  : Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 Module  : PhishLens v1.0
 """
 

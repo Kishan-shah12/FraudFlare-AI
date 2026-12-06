@@ -1,3 +1,5 @@
+// OWNER: Kishan Sah
+// GitHub: https://github.com/Kishan-shah12
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  App  —  Detect. Explain. Defend.
 //  AI-Powered Digital Scam Detection & Prevention Dashboard

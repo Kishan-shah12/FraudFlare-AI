@@ -24,7 +24,8 @@ Responsibilities
 7. Return a fully-populated SenderAgentResult, NEVER raise an unhandled
    exception (fail-safe design).
 
-Author  : AVNI — Sender Identity & TRAI DLT Agent
+Author  : Kishan Sah
+# GitHub: https://github.com/Kishan-shah12
 Module  : PhishLens v1.0
 """
 
