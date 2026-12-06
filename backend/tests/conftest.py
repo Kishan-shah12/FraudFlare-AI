@@ -1,7 +1,9 @@
 import sys
 from pathlib import Path
 
-# Ensure backend directory is in sys.path for test discovery and imports
+# Ensure backend directory and repository root are in sys.path for test discovery and imports
 _BACKEND_DIR = Path(__file__).resolve().parent.parent
-if str(_BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(_BACKEND_DIR))
+_REPO_ROOT = _BACKEND_DIR.parent
+for _p in (str(_REPO_ROOT), str(_BACKEND_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)

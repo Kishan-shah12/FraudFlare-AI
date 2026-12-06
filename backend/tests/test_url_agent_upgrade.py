@@ -10,25 +10,31 @@ Comprehensive test suite for the upgraded production-grade URL Threat Intelligen
   6. Orchestrator & Scoring Engine (url_agent.py)
 """
 
+import sys
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from unittest.mock import MagicMock, patch
 
 import pytest
 from pydantic import ValidationError
 
-from phishlens.agents.url_agent.models.schema import (
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+from fraudflare.agents.url_agent.models.schema import (
     RiskSignal,
     URLAgentInput,
     URLAgentOutput,
 )
-from phishlens.agents.url_agent.core.redirect_tracer import (
+from fraudflare.agents.url_agent.core.redirect_tracer import (
     HopDetail,
     RedirectHop,
     RedirectTraceResult,
     RedirectTracer,
     trace_redirects_and_cloaking,
 )
-from phishlens.agents.url_agent.core.homograph_engine import (
+from fraudflare.agents.url_agent.core.homograph_engine import (
     HomographAnalysisResult,
     HomographEngine,
     HomographResult,
@@ -36,12 +42,12 @@ from phishlens.agents.url_agent.core.homograph_engine import (
     calculate_shannon_entropy,
     confusable_skeleton,
 )
-from phishlens.agents.url_agent.core.ssl_analyzer import (
+from fraudflare.agents.url_agent.core.ssl_analyzer import (
     SSLAnalysisResult,
     SSLAnalyzer,
     analyze_ssl_infrastructure,
 )
-from phishlens.agents.url_agent.core.dom_inspector import (
+from fraudflare.agents.url_agent.core.dom_inspector import (
     DOMAnalysisResult,
     DOMInspectionResult,
     DOMInspector,
@@ -49,7 +55,7 @@ from phishlens.agents.url_agent.core.dom_inspector import (
     compute_shodan_favicon_hash,
     inspect_dom_and_favicons,
 )
-from phishlens.agents.url_agent.url_agent import (
+from fraudflare.agents.url_agent.url_agent import (
     URLAgent,
     run_url_agent,
 )
@@ -334,7 +340,7 @@ async def test_dom_inspector_brand_favicon_mismatch():
     inspector = DOMInspector()
 
     # Pre-calculated Murmur3 hash for Microsoft is -1302820302
-    with patch("phishlens.agents.url_agent.core.dom_inspector.compute_shodan_favicon_hash", return_value=-1302820302):
+    with patch("fraudflare.agents.url_agent.core.dom_inspector.compute_shodan_favicon_hash", return_value=-1302820302):
         res = await inspector.inspect(
             url="https://evil-unauthorized-host.ru/login",
             html_body='<html><head><link rel="icon" href="/favicon.ico"></head></html>',

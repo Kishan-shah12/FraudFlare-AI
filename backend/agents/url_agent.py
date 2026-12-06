@@ -1456,7 +1456,7 @@ async def analyze_url(req: ScanRequest) -> UrlAgentResult:
 # Re-exports for Production-Grade Multi-Signal URL Inspection Pipeline
 # ---------------------------------------------------------------------------
 try:
-    from phishlens.agents.url_agent import (
+    from fraudflare.agents.url_agent import (
         DOMAnalysisResult,
         DOMInspector,
         HomographEngine,

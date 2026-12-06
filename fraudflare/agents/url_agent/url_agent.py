@@ -1,5 +1,5 @@
 """
-phishlens.agents.url_agent.url_agent — Production-Grade URL Threat Intelligence Orchestrator.
+fraudflare.agents.url_agent.url_agent — Production-Grade URL Threat Intelligence Orchestrator.
 
 Orchestrates multi-signal analysis across 4 specialized sub-modules:
   1. RedirectTracer: Multi-hop redirect tracing, anti-cloaking dual-pass check.
@@ -18,24 +18,24 @@ from typing import Any, Dict, List, Optional, Union
 from urllib.parse import urlparse
 
 try:
-    from phishlens.agents.url_agent.models.schema import (
+    from fraudflare.agents.url_agent.models.schema import (
         RiskSignal,
         URLAgentInput,
         URLAgentOutput,
     )
-    from phishlens.agents.url_agent.core.redirect_tracer import (
+    from fraudflare.agents.url_agent.core.redirect_tracer import (
         RedirectTraceResult,
         RedirectTracer,
     )
-    from phishlens.agents.url_agent.core.homograph_engine import (
+    from fraudflare.agents.url_agent.core.homograph_engine import (
         HomographEngine,
         HomographResult,
     )
-    from phishlens.agents.url_agent.core.ssl_analyzer import (
+    from fraudflare.agents.url_agent.core.ssl_analyzer import (
         SSLAnalysisResult,
         SSLAnalyzer,
     )
-    from phishlens.agents.url_agent.core.dom_inspector import (
+    from fraudflare.agents.url_agent.core.dom_inspector import (
         DOMAnalysisResult,
         DOMInspector,
     )
