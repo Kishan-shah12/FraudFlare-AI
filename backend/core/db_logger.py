@@ -39,7 +39,7 @@ DB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if os.getenv("VERCEL") or not os.access(DB_DIR, os.W_OK):
     DB_PATH = os.path.join("/tmp", "fraudflare_audit.db")
 else:
-    DB_PATH = os.path.join(DB_DIR, "phishlens_audit.db")
+    DB_PATH = os.path.join(DB_DIR, "fraudflare_audit.db")
 
 # Regex patterns for GIGW 3.0 PII Sanitization
 PHONE_WITH_CC_RE = re.compile(r'(?:\+?91[\-\s]?)?([6-9]\d{2})\d{4}(\d{3})\b')

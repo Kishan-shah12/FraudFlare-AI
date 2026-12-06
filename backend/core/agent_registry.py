@@ -51,7 +51,7 @@ AGENT_KEY_REQUIREMENTS: Dict[str, Dict[str, Any]] = {
     },
     "database": {
         "keys": ["DATABASE_URL", "SUPABASE_DB_URL", "SUPABASE_URL"],
-        "fallback_mode": "Async Local SQLite Engine (phishlens_audit.db)",
+        "fallback_mode": "Async Local SQLite Engine (fraudflare_audit.db)",
         "optional": True,
         "description": "Supabase Postgres Production Persistence"
     }
