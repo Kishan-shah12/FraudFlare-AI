@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────
-//  PhishLens  ·  RecentScans Component
+//  FraudFlare AI  ·  RecentScans Component
 //  Renders the /audit/recent scan history from mock data.
 //  Dark-themed table with risk tier badges, threat flags,
 //  and responsive mobile/desktop layouts.

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PhishLens Enterprise Landing · Embedded Scanner Console & Radar
+//  FraudFlare AI Enterprise Landing · Embedded Scanner Console & Radar
 //  Strictly matched to Stitch screen projects/1873559564137532359
 //  Dark Theme block (#0B1120) with 2-col Split: Scanner + Live Radar
 // ─────────────────────────────────────────────────────────────

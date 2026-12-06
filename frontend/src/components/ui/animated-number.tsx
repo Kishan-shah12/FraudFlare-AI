@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────
-//  PhishLens · AnimatedNumber — Framer Motion count-up
+//  FraudFlare AI · AnimatedNumber — Framer Motion count-up
 //  Reusable stat counter with spring animation
 // ────────────────────────────────────────────────────────────
 

@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────
-//  PhishLens  ·  Master Mock Data (Offline Demo)
+//  FraudFlare AI  ·  Master Mock Data (Offline Demo)
 //  Comprehensive mock JSON for scan results, threat flags,
 //  agent statuses, source attribution, and scan history.
 // ────────────────────────────────────────────────────────────

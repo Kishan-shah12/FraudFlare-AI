@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PhishLens Enterprise Landing · Footer
+//  FraudFlare AI Enterprise Landing · Footer
 //  Strictly matched to Stitch screen projects/1873559564137532359
 //  Light theme: bg-white, border-t border-slate-200, text-slate-600
 // ─────────────────────────────────────────────────────────────

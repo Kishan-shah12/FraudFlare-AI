@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────
-//  PhishLens  ·  GlowingEffect Component
+//  FraudFlare AI  ·  GlowingEffect Component
 //  Futuristic mouse-tracking & ambient Cyberpunk glow wrapper
 // ────────────────────────────────────────────────────────────
 

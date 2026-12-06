@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PhishLens Enterprise Landing · How It Works
+//  FraudFlare AI Enterprise Landing · How It Works
 //  Strictly matched to Stitch screen projects/1873559564137532359
 //  Horizontal 3-step timeline on desktop with connecting track line
 // ─────────────────────────────────────────────────────────────

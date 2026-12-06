@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PhishLens Enterprise Landing · Hero Section
+//  FraudFlare AI Enterprise Landing · Hero Section
 //  Strictly matched to Stitch screen projects/1873559564137532359
 //  Light theme with subtle wireframe node/globe graphic
 // ─────────────────────────────────────────────────────────────

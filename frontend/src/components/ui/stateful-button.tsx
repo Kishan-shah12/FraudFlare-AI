@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────
-//  PhishLens  ·  StatefulButton Component
+//  FraudFlare AI  ·  StatefulButton Component
 //  Handles Idle, Loading, Success states with Cyberpunk Glow & Animated Border
 // ────────────────────────────────────────────────────────────
 

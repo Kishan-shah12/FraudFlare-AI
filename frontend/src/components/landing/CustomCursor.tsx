@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PhishLens Enterprise Landing · Interactive Custom Cursor
+//  FraudFlare AI Enterprise Landing · Interactive Custom Cursor
 //  Strictly matched to Stitch screen projects/1873559564137532359
 //  Smooth lerped blue cursor with interactive element hover expansion
 // ─────────────────────────────────────────────────────────────

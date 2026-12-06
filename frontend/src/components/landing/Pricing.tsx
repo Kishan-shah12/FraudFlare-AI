@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PhishLens Enterprise Landing · Pricing
+//  FraudFlare AI Enterprise Landing · Pricing
 //  Strictly matched to Stitch screen projects/1873559564137532359
 //  3-tier cards with Highlighted Dark Navy (#0B1120) Enterprise Pro
 // ─────────────────────────────────────────────────────────────

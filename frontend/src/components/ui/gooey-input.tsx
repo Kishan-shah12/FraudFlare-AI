@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────
-//  PhishLens  ·  GooeyInput Component
+//  FraudFlare AI  ·  GooeyInput Component
 //  Textarea with fluid/gooey focus animation & Pointer Highlight
 // ────────────────────────────────────────────────────────────
 

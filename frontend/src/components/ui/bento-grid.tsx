@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────
-//  PhishLens · Aceternity-style Bento Grid
+//  FraudFlare AI · Aceternity-style Bento Grid
 //  Minimal dark aesthetic — thin borders, ambient glows
 // ────────────────────────────────────────────────────────────
 

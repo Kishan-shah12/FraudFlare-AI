@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────
-//  PhishLens  ·  UploadDropzone Component
+//  FraudFlare AI  ·  UploadDropzone Component
 //  Drag-and-drop file upload with strict frontend validation:
 //  - Allowed types: JPG, PNG, PDF
 //  - Max file size: 5MB

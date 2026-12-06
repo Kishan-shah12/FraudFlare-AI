@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PhishLens Enterprise Landing · Trust Banner (Channels Row)
+//  FraudFlare AI Enterprise Landing · Trust Banner (Channels Row)
 //  Strictly matched to Stitch screen projects/1873559564137532359
 //  Light theme: bg-slate-50/60, border-b border-slate-200/80
 // ─────────────────────────────────────────────────────────────

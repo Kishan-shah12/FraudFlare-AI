@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PhishLens Enterprise Landing · Navbar
+//  FraudFlare AI Enterprise Landing · Navbar
 //  Strictly matched to Stitch screen projects/1873559564137532359
 //  Light theme: bg-white/80, backdrop-blur-md, border-slate-200/70
 // ─────────────────────────────────────────────────────────────

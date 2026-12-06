@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PhishLens Enterprise Landing · Page Orchestrator
+//  FraudFlare AI Enterprise Landing · Page Orchestrator
 //  Strictly matched to Stitch screen projects/1873559564137532359
 //  Light theme with dark contrast Scanner block & Final CTA strip
 // ─────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────
-//  PhishLens  ·  RiskGauge Component
+//  FraudFlare AI  ·  RiskGauge Component
 //  Animated 0–100 semi-circle speedometer with tier coloring
 // ────────────────────────────────────────────────────────────
 

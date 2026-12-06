@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PhishLens Enterprise Landing · Bento Features Grid
+//  FraudFlare AI Enterprise Landing · Bento Features Grid
 //  Strictly matched to Stitch screen projects/1873559564137532359
 //  Light theme with rich technical mini-UI snippets & SOAR dispatch
 // ─────────────────────────────────────────────────────────────

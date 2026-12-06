@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────
-//  PhishLens  ·  ThreatBadges Component
+//  FraudFlare AI  ·  ThreatBadges Component
 //  Dynamic mapping of detected threat flags to styled badges
 //  with per-flag emoji, color theming, and ambient glows.
 // ────────────────────────────────────────────────────────────

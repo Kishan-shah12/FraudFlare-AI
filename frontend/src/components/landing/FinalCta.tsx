@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PhishLens Enterprise Landing · Final CTA Strip
+//  FraudFlare AI Enterprise Landing · Final CTA Strip
 //  Strictly matched to Stitch screen projects/1873559564137532359
 //  High-impact dark slate section (#0F172A / bg-slate-900)
 // ─────────────────────────────────────────────────────────────
