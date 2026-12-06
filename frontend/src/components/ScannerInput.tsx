@@ -1,15 +1,24 @@
 // ────────────────────────────────────────────────────────────
 //  FraudFlare AI  ·  ScannerInput Component
-//  Supports SMS, WhatsApp, Email, URLs, Jobs, Investments,
-//  Bank Impersonation, UPI/Payment Scams, OTP Harvesting.
+//  Supports:
+//   1. Text / URL / UPI / SMS / WhatsApp / Email
+//   2. Screenshot / PDF Upload (POST /api/v1/scan/upload)
+//   3. Voice / Call Recording (Live Mic or Audio Upload)
 // ────────────────────────────────────────────────────────────
 
-import { useState, useRef, useCallback, useMemo } from 'react';
+import { useState, useRef, useCallback, useMemo, useEffect } from 'react';
+import { Mic, Square, Upload, Image as ImageIcon, MessageSquare } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { GooeyInput } from "@/components/ui/gooey-input";
 import { StatefulButton } from "@/components/ui/stateful-button";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
-import { scanMessage, getSimulatedDemoResponse } from '../lib/api';
+import { UploadDropzone } from './UploadDropzone';
+import {
+  scanMessage,
+  scanUploadedFile,
+  scanAudioRecording,
+  getSimulatedDemoResponse,
+} from '../lib/api';
 import type { ScanResponse, ScanRequest, Channel } from '../lib/types';
 
 // ── Example Scenarios (Judge Demo Presets) ───────────────────
@@ -79,6 +88,8 @@ function detectInputType(text: string): string {
   return '💬 Text / Message';
 }
 
+type InputMode = 'text' | 'screenshot' | 'voice';
+
 // ── Props ─────────────────────────────────────────────────────
 
 export interface ScannerInputProps {
@@ -98,13 +109,36 @@ export function ScannerInput({
   backendOnline = null,
   disabled = false,
 }: ScannerInputProps) {
+  const [inputMode, setInputMode] = useState<InputMode>('text');
   const [content, setContent] = useState('');
   const [sender, setSender] = useState('');
   const [channel, setChannel] = useState<Channel>('sms');
   const [isLoading, setIsLoading] = useState(false);
   const [activePreset, setActivePreset] = useState<string | null>(null);
   const [focused, setFocused] = useState(false);
+
+  // Screenshot / PDF state
+  const [uploadedImage, setUploadedImage] = useState<File | null>(null);
+  const [imageNote, setImageNote] = useState('');
+
+  // Voice / Call Recording state
+  const [audioFile, setAudioFile] = useState<File | null>(null);
+  const [audioPreviewUrl, setAudioPreviewUrl] = useState<string | null>(null);
+  const [callTranscript, setCallTranscript] = useState('');
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingError, setRecordingError] = useState<string | null>(null);
+
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const audioInputRef = useRef<HTMLInputElement>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const speechRecRef = useRef<{ stop: () => void } | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (audioPreviewUrl) URL.revokeObjectURL(audioPreviewUrl);
+      speechRecRef.current?.stop();
+    };
+  }, [audioPreviewUrl]);
 
   const MAX = 8000;
   const charFrac = content.length / MAX;
@@ -118,6 +152,7 @@ export function ScannerInput({
   }, [content]);
 
   const loadPreset = useCallback((preset: Preset) => {
+    setInputMode('text');
     setContent(preset.payload.content);
     setSender(preset.payload.sender ?? '');
     setChannel(preset.payload.channel ?? 'sms');
@@ -125,17 +160,122 @@ export function ScannerInput({
     setTimeout(() => textareaRef.current?.focus(), 50);
   }, []);
 
+  // ── Live Mic Recording + Speech-to-Text ───────────────────
+  const startRecording = async () => {
+    setRecordingError(null);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      const chunks: BlobPart[] = [];
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data.size > 0) chunks.push(ev.data);
+      };
+
+      recorder.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+        const recordedFile = new File([blob], 'call-recording.webm', {
+          type: blob.type || 'audio/webm',
+        });
+        setAudioFile(recordedFile);
+        if (audioPreviewUrl) URL.revokeObjectURL(audioPreviewUrl);
+        setAudioPreviewUrl(URL.createObjectURL(blob));
+      };
+
+      recorder.start();
+      mediaRecorderRef.current = recorder;
+      setIsRecording(true);
+
+      // Optional browser live speech-to-text
+      const SpeechRec =
+        (window as unknown as { SpeechRecognition?: new () => unknown; webkitSpeechRecognition?: new () => unknown })
+          .SpeechRecognition ||
+        (window as unknown as { webkitSpeechRecognition?: new () => unknown }).webkitSpeechRecognition;
+
+      if (SpeechRec) {
+        try {
+          const rec = new SpeechRec() as {
+            continuous: boolean;
+            interimResults: boolean;
+            lang: string;
+            onresult: (event: { results: ArrayLike<{ 0: { transcript: string } }> }) => void;
+            onerror: () => void;
+            start: () => void;
+            stop: () => void;
+          };
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.lang = 'en-IN';
+          rec.onresult = (event) => {
+            const full = Array.from(event.results)
+              .map((r) => r[0]?.transcript ?? '')
+              .join(' ')
+              .trim();
+            if (full) setCallTranscript(full);
+          };
+          rec.onerror = () => {};
+          rec.start();
+          speechRecRef.current = rec;
+        } catch {
+          // SpeechRecognition optional
+        }
+      }
+    } catch {
+      setRecordingError(
+        'Microphone access was denied or unavailable. You can upload an audio recording or paste the call transcript below.'
+      );
+    }
+  };
+
+  const stopRecording = () => {
+    mediaRecorderRef.current?.stop();
+    speechRecRef.current?.stop();
+    setIsRecording(false);
+  };
+
+  const handleAudioFileSelected = (file: File | null) => {
+    if (!file) return;
+    setRecordingError(null);
+    if (file.size > 10 * 1024 * 1024) {
+      setRecordingError('Audio file exceeds 10MB limit.');
+      return;
+    }
+    setAudioFile(file);
+    if (audioPreviewUrl) URL.revokeObjectURL(audioPreviewUrl);
+    setAudioPreviewUrl(URL.createObjectURL(file));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!content.trim() || isLoading || disabled) return;
+    if (isLoading || disabled) return;
+
+    if (inputMode === 'text' && !content.trim()) return;
+    if (inputMode === 'screenshot' && !uploadedImage) return;
+    if (inputMode === 'voice' && !audioFile && !callTranscript.trim()) return;
+
     setIsLoading(true);
     onScanStart?.();
     try {
-      const result = await scanMessage({
-        content: content.trim(),
-        sender: sender.trim() || undefined,
-        channel,
-      });
+      let result: ScanResponse;
+      if (inputMode === 'screenshot' && uploadedImage) {
+        result = await scanUploadedFile(uploadedImage, {
+          content: imageNote,
+          sender,
+          channel,
+        });
+      } else if (inputMode === 'voice') {
+        result = await scanAudioRecording(audioFile, {
+          sender,
+          transcript: callTranscript,
+        });
+      } else {
+        result = await scanMessage({
+          content: content.trim(),
+          sender: sender.trim() || undefined,
+          channel,
+        });
+      }
       onScanComplete(result, 'LIVE_BACKEND');
     } catch (err) {
       onScanError?.(err instanceof Error ? err : new Error(String(err)));
@@ -146,6 +286,7 @@ export function ScannerInput({
 
   const handleSimulatedDemo = () => {
     const demo = getSimulatedDemoResponse('sbi_kyc');
+    setInputMode('text');
     setContent('Your SBI account will be suspended today. Complete your KYC immediately. Share the OTP at https://sbi-kyc-verify.top.');
     setSender('+919876543210');
     setChannel('sms');
@@ -157,10 +298,27 @@ export function ScannerInput({
     setContent('');
     setSender('');
     setActivePreset(null);
+    setUploadedImage(null);
+    setImageNote('');
+    setAudioFile(null);
+    setCallTranscript('');
+    setRecordingError(null);
+    if (audioPreviewUrl) {
+      URL.revokeObjectURL(audioPreviewUrl);
+      setAudioPreviewUrl(null);
+    }
     textareaRef.current?.focus();
   };
 
   const isDisabled = disabled || isLoading;
+  const canSubmit =
+    inputMode === 'text'
+      ? Boolean(content.trim())
+      : inputMode === 'screenshot'
+        ? Boolean(uploadedImage)
+        : Boolean(audioFile || callTranscript.trim());
+
+  const hasAnyInput = Boolean(content || sender || uploadedImage || audioFile || callTranscript);
 
   return (
     <div className="relative">
@@ -185,7 +343,7 @@ export function ScannerInput({
                   FraudFlare AI Scanner
                 </h2>
                 <p className="text-xs text-slate-400 m-0">
-                  Analyze SMS, WhatsApp, emails, URLs, job/investment offers &amp; UPI prompts
+                  Scan messages, screenshots, PDFs, or voice call recordings
                 </p>
               </div>
             </div>
@@ -211,41 +369,71 @@ export function ScannerInput({
             </div>
           </div>
 
-          {/* ── Example Scenario Buttons ──────────────────────── */}
-          <div>
-            <p className="text-[11px] mb-2 text-slate-400 uppercase font-bold tracking-wider">
-              Example Scenarios
-            </p>
-            <div role="group" aria-label="Example scam scenarios" className="flex flex-wrap gap-2">
-              {PRESETS.map((p) => {
-                const active = activePreset === p.id;
-                return (
-                  <Button
-                    key={p.id}
-                    id={`preset-${p.id}`}
-                    type="button"
-                    variant={active ? "default" : "secondary"}
-                    size="sm"
-                    onClick={() => loadPreset(p)}
-                    disabled={isDisabled}
-                    className={`text-xs transition-all cursor-pointer ${
-                      active
-                        ? 'bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 border border-cyan-500/50'
-                        : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/60'
-                    }`}
-                  >
-                    <span aria-hidden className="mr-1.5">{p.icon}</span>{p.label}
-                  </Button>
-                );
-              })}
-            </div>
+          {/* ── Input Mode Tabs ──────────────────────────────── */}
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-950/70 border border-slate-800 w-full sm:w-fit">
+            {[
+              { id: 'text' as const, label: 'Text / URL', icon: <MessageSquare className="w-3.5 h-3.5" /> },
+              { id: 'screenshot' as const, label: 'Screenshot / PDF', icon: <ImageIcon className="w-3.5 h-3.5" /> },
+              { id: 'voice' as const, label: 'Voice / Call', icon: <Mic className="w-3.5 h-3.5" /> },
+            ].map((tab) => {
+              const active = inputMode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setInputMode(tab.id)}
+                  className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold font-mono transition-all cursor-pointer ${
+                    active
+                      ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/40'
+                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                  }`}
+                >
+                  {tab.icon}
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
+
+          {/* ── Example Scenario Buttons (Text Mode) ─────────── */}
+          {inputMode === 'text' && (
+            <div>
+              <p className="text-[11px] mb-2 text-slate-400 uppercase font-bold tracking-wider">
+                Example Scenarios
+              </p>
+              <div role="group" aria-label="Example scam scenarios" className="flex flex-wrap gap-2">
+                {PRESETS.map((p) => {
+                  const active = activePreset === p.id;
+                  return (
+                    <Button
+                      key={p.id}
+                      id={`preset-${p.id}`}
+                      type="button"
+                      variant={active ? "default" : "secondary"}
+                      size="sm"
+                      onClick={() => loadPreset(p)}
+                      disabled={isDisabled}
+                      className={`text-xs transition-all cursor-pointer ${
+                        active
+                          ? 'bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 border border-cyan-500/50'
+                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/60'
+                      }`}
+                    >
+                      <span aria-hidden className="mr-1.5">{p.icon}</span>{p.label}
+                    </Button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* ── Optional Sender & Channel Row ─────────────────── */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2">
               <label htmlFor="scanner-sender" className="block mb-1.5 text-[11px] font-semibold tracking-wide uppercase text-slate-400">
-                Sender (Optional — Phone, DLT Header, or Email)
+                {inputMode === 'voice'
+                  ? 'Caller Number (Optional)'
+                  : 'Sender (Optional — Phone, DLT Header, or Email)'}
               </label>
               <input
                 id="scanner-sender"
@@ -279,55 +467,170 @@ export function ScannerInput({
             </div>
           </div>
 
-          {/* ── Message Content Input ─────────────────────────── */}
-          <div>
-            <label htmlFor="scanner-msg" className="block mb-1.5 text-[11px] font-semibold tracking-wide uppercase text-slate-400">
-              Suspicious Message or URL <span className="text-rose-500">*</span>
-            </label>
+          {/* ── Mode 1: Text / URL Input ─────────────────────── */}
+          {inputMode === 'text' && (
+            <div>
+              <label htmlFor="scanner-msg" className="block mb-1.5 text-[11px] font-semibold tracking-wide uppercase text-slate-400">
+                Suspicious Message or URL <span className="text-rose-500">*</span>
+              </label>
 
-            <GooeyInput
-              id="scanner-msg"
-              ref={textareaRef}
-              value={content}
-              onChange={(e) => {
-                setContent(e.target.value.slice(0, MAX));
-                setActivePreset(null);
-              }}
-              onFocus={() => setFocused(true)}
-              onBlur={() => setFocused(false)}
-              disabled={isDisabled}
-              required
-              rows={4}
-              placeholder="Paste the suspicious SMS, WhatsApp message, email, fake job/investment offer, URL, or UPI prompt here…"
-              containerClassName={focused ? 'ring-1 ring-cyan-500/40 shadow-[0_0_15px_rgba(0,240,255,0.12)]' : ''}
-            />
+              <GooeyInput
+                id="scanner-msg"
+                ref={textareaRef}
+                value={content}
+                onChange={(e) => {
+                  setContent(e.target.value.slice(0, MAX));
+                  setActivePreset(null);
+                }}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setFocused(false)}
+                disabled={isDisabled}
+                required
+                rows={4}
+                placeholder="Paste the suspicious SMS, WhatsApp message, email, fake job/investment offer, URL, or UPI prompt here…"
+                containerClassName={focused ? 'ring-1 ring-cyan-500/40 shadow-[0_0_15px_rgba(0,240,255,0.12)]' : ''}
+              />
 
-            <div className="mt-2.5 flex items-center justify-between flex-wrap gap-2">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span
-                  id="scanner-detected-pill"
-                  role="status"
-                  aria-live="polite"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono"
-                >
-                  {detectedBadge}
-                </span>
-                {hasUpiId && upiMatch && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono bg-slate-800 border border-slate-700 text-cyan-300">
-                    {upiMatch}
+              <div className="mt-2.5 flex items-center justify-between flex-wrap gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span
+                    id="scanner-detected-pill"
+                    role="status"
+                    aria-live="polite"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono"
+                  >
+                    {detectedBadge}
                   </span>
+                  {hasUpiId && upiMatch && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono bg-slate-800 border border-slate-700 text-cyan-300">
+                      {upiMatch}
+                    </span>
+                  )}
+                </div>
+
+                <span
+                  aria-live="polite"
+                  className="text-xs font-mono transition-colors"
+                  style={{ color: charColor }}
+                >
+                  {content.length.toLocaleString()} / {MAX.toLocaleString()}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {/* ── Mode 2: Screenshot / PDF Upload ──────────────── */}
+          {inputMode === 'screenshot' && (
+            <div className="space-y-3">
+              <div>
+                <label className="block mb-1.5 text-[11px] font-semibold tracking-wide uppercase text-slate-400">
+                  Message Screenshot or PDF <span className="text-rose-500">*</span>
+                </label>
+                <UploadDropzone
+                  onFileAccepted={(file) => setUploadedImage(file)}
+                  disabled={isDisabled}
+                />
+              </div>
+              <div>
+                <label htmlFor="screenshot-note" className="block mb-1.5 text-[11px] font-semibold tracking-wide uppercase text-slate-400">
+                  Optional Context / Text from Screenshot
+                </label>
+                <input
+                  id="screenshot-note"
+                  type="text"
+                  value={imageNote}
+                  onChange={(e) => setImageNote(e.target.value)}
+                  disabled={isDisabled}
+                  placeholder="Optional: add any extra context or text shown in the screenshot"
+                  className="w-full px-3.5 py-2.5 sm:py-2 rounded-lg bg-slate-950/70 border border-slate-700/80 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* ── Mode 3: Voice / Call Recording ───────────────── */}
+          {inputMode === 'voice' && (
+            <div className="space-y-3">
+              <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <div>
+                    <p className="text-xs sm:text-sm font-bold text-slate-100 m-0">
+                      Call Voice Recording Scam Detector
+                    </p>
+                    <p className="text-xs text-slate-400 m-0 mt-0.5">
+                      Record a suspicious call live or upload a call audio file (.mp3, .wav, .m4a, .ogg, .webm).
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {!isRecording ? (
+                    <button
+                      type="button"
+                      onClick={startRecording}
+                      disabled={isDisabled}
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500/25 cursor-pointer transition-colors"
+                    >
+                      <Mic className="w-4 h-4" />
+                      <span>Start Live Call Recording</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={stopRecording}
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold bg-rose-600 text-white animate-pulse cursor-pointer"
+                    >
+                      <Square className="w-3.5 h-3.5" />
+                      <span>Stop Recording</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => audioInputRef.current?.click()}
+                    disabled={isDisabled || isRecording}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 cursor-pointer transition-colors"
+                  >
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{audioFile ? audioFile.name : 'Upload Audio File'}</span>
+                  </button>
+
+                  <input
+                    ref={audioInputRef}
+                    type="file"
+                    accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm"
+                    className="hidden"
+                    onChange={(e) => handleAudioFileSelected(e.target.files?.[0] ?? null)}
+                  />
+                </div>
+
+                {audioPreviewUrl && (
+                  <audio controls src={audioPreviewUrl} className="w-full h-9" />
+                )}
+
+                {recordingError && (
+                  <p role="alert" className="text-xs text-rose-400 m-0">
+                    {recordingError}
+                  </p>
                 )}
               </div>
 
-              <span
-                aria-live="polite"
-                className="text-xs font-mono transition-colors"
-                style={{ color: charColor }}
-              >
-                {content.length.toLocaleString()} / {MAX.toLocaleString()}
-              </span>
+              <div>
+                <label htmlFor="call-transcript" className="block mb-1.5 text-[11px] font-semibold tracking-wide uppercase text-slate-400">
+                  Call Transcript (Auto-filled from Live Mic or Editable)
+                </label>
+                <textarea
+                  id="call-transcript"
+                  rows={3}
+                  value={callTranscript}
+                  onChange={(e) => setCallTranscript(e.target.value)}
+                  disabled={isDisabled}
+                  placeholder="Speak or play the call audio while recording, or paste what the caller said (e.g., 'I am calling from CBI, you are under digital arrest, share OTP or pay ₹50,000')…"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* ── Action Row ────────────────────────────────────── */}
           <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-800">
@@ -337,7 +640,7 @@ export function ScannerInput({
                 type="button"
                 variant="ghost"
                 onClick={handleClear}
-                disabled={isDisabled || (!content && !sender)}
+                disabled={isDisabled || !hasAnyInput}
                 className="text-slate-400 hover:text-slate-200 cursor-pointer"
               >
                 <span aria-hidden className="mr-1.5">✕</span> Clear
@@ -371,7 +674,7 @@ export function ScannerInput({
                 id="scanner-submit-btn"
                 type="submit"
                 status={isLoading ? 'loading' : 'idle'}
-                disabled={isDisabled || !content.trim()}
+                disabled={isDisabled || !canSubmit}
                 loadingText="Analyzing Threat…"
                 idleText={
                   <>

@@ -4,7 +4,8 @@
 
 import hashlib
 import json
-from typing import Optional, List, Dict, Any
+import os
+from typing import Optional
 from fastapi import APIRouter, HTTPException, status, Request, UploadFile, File, Form
 from pydantic import BaseModel, Field
 from slowapi.util import get_remote_address
@@ -123,6 +124,98 @@ async def scan_upload_file(
 
 # Alias for backward compatibility
 scan_uploaded_file = scan_upload_file
+
+
+_ALLOWED_AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a", ".ogg", ".webm", ".mpeg", ".aac"}
+_MAX_AUDIO_BYTES = 10 * 1024 * 1024  # 10 MB
+
+
+def _transcribe_audio_bytes(audio_bytes: bytes, filename: str) -> Optional[str]:
+    """Transcribe call audio using Groq Whisper or Gemini if configured."""
+    groq_key = os.getenv("GROQ_API_KEY", "").strip()
+    if groq_key and not groq_key.lower().startswith("your_"):
+        try:
+            from groq import Groq
+            client = Groq(api_key=groq_key)
+            resp = client.audio.transcriptions.create(
+                file=(filename or "call.webm", audio_bytes),
+                model="whisper-large-v3-turbo",
+                response_format="text",
+            )
+            text = resp.strip() if isinstance(resp, str) else getattr(resp, "text", "").strip()
+            if text:
+                return text
+        except Exception:
+            pass
+
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if gemini_key and not gemini_key.lower().startswith("your_"):
+        try:
+            import google.generativeai as genai
+            genai.configure(api_key=gemini_key)
+            model = genai.GenerativeModel("gemini-1.5-flash")
+            ext = os.path.splitext(filename or "call.webm")[1].lower().lstrip(".") or "webm"
+            mime = f"audio/{'mp4' if ext == 'm4a' else ext}"
+            result = model.generate_content([
+                "Transcribe the spoken words in this phone call recording verbatim. Return only the transcript text.",
+                {"mime_type": mime, "data": audio_bytes},
+            ])
+            text = (result.text or "").strip()
+            if text:
+                return text
+        except Exception:
+            pass
+
+    return None
+
+
+@router.post("/scan/audio", response_model=ScanResponse, status_code=status.HTTP_200_OK)
+@limiter.limit(get_rate_limit)
+async def scan_audio_recording(
+    request: Request,
+    file: UploadFile = File(..., description="Uploaded call voice recording (MP3, WAV, M4A, OGG, WEBM)"),
+    sender: Optional[str] = Form(None, description="Optional caller phone number"),
+    transcript_hint: Optional[str] = Form(None, description="Optional browser speech-to-text transcript"),
+) -> ScanResponse:
+    """
+    Voice call recording scam detection endpoint.
+    Transcribes uploaded audio via Groq Whisper or Gemini (or uses transcript_hint if provided),
+    then runs the full multi-agent scam analysis pipeline.
+    """
+    audio_bytes = await file.read()
+    if len(audio_bytes) == 0:
+        raise HTTPException(status_code=400, detail="Uploaded audio file is empty.")
+    if len(audio_bytes) > _MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=413, detail="Audio file exceeds the 10MB limit.")
+
+    ext = os.path.splitext(file.filename or "")[1].lower()
+    if ext and ext not in _ALLOWED_AUDIO_EXTENSIONS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported audio format '{ext}'. Allowed: MP3, WAV, M4A, OGG, WEBM.",
+        )
+
+    transcript = _transcribe_audio_bytes(audio_bytes, file.filename or "call.webm")
+    if not transcript and transcript_hint and transcript_hint.strip():
+        transcript = transcript_hint.strip()
+
+    if not transcript:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Audio transcription requires GROQ_API_KEY or GEMINI_API_KEY on the backend, "
+                "or use Live Mic Recording (browser speech-to-text) to capture the call transcript."
+            ),
+        )
+
+    req = ScanRequest(
+        content=transcript,
+        sender=sender,
+        channel=ChannelEnum.UNKNOWN,
+        modality=ModalityEnum.TEXT,
+        metadata={"source": "voice_call_recording", "file_name": file.filename or "call"},
+    )
+    return await run_pipeline(req)
 
 
 # ─────────────────────────────────────────────────────────────

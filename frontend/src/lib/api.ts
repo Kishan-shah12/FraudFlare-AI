@@ -92,6 +92,92 @@ export async function scanMessage(req: ScanRequest): Promise<ScanResponse> {
   return (await response.json()) as ScanResponse;
 }
 
+/**
+ * Uploads an image screenshot or PDF document to `POST /api/v1/scan/upload`.
+ */
+export async function scanUploadedFile(
+  file: File,
+  options?: { content?: string; sender?: string; channel?: string }
+): Promise<ScanResponse> {
+  if (!API_BASE_URL) {
+    throw new Error('Backend API URL is not configured (VITE_API_BASE_URL).');
+  }
+
+  const form = new FormData();
+  form.append('file', file);
+  if (options?.content?.trim()) form.append('content', options.content.trim());
+  if (options?.sender?.trim()) form.append('sender', options.sender.trim());
+  form.append('channel', options?.channel ?? 'unknown');
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/api/v1/scan/upload`, {
+      method: 'POST',
+      body: form,
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : 'Network error';
+    throw new Error(`Unable to reach FraudFlare AI backend at ${API_BASE_URL}: ${detail}`);
+  }
+
+  if (!response.ok) {
+    const errorBody = await response.text().catch(() => 'Unknown server error');
+    throw new Error(`FraudFlare AI Upload API error (${response.status}): ${errorBody}`);
+  }
+
+  return (await response.json()) as ScanResponse;
+}
+
+/**
+ * Uploads a voice call recording to `POST /api/v1/scan/audio` (or scans live transcript).
+ */
+export async function scanAudioRecording(
+  file: File | null,
+  options?: { sender?: string; transcript?: string }
+): Promise<ScanResponse> {
+  const transcript = options?.transcript?.trim();
+  if (!file && transcript) {
+    return scanMessage({
+      content: transcript,
+      sender: options?.sender?.trim() || undefined,
+      channel: 'unknown',
+      metadata: { device_platform: 'web_voice_call' },
+    });
+  }
+
+  if (!API_BASE_URL) {
+    throw new Error('Backend API URL is not configured (VITE_API_BASE_URL).');
+  }
+  if (!file) {
+    throw new Error('Please record a call or upload an audio file first.');
+  }
+
+  const form = new FormData();
+  form.append('file', file);
+  if (options?.sender?.trim()) form.append('sender', options.sender.trim());
+  if (transcript) form.append('transcript_hint', transcript);
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/api/v1/scan/audio`, {
+      method: 'POST',
+      body: form,
+      signal: AbortSignal.timeout(20000),
+    });
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : 'Network error';
+    throw new Error(`Unable to reach FraudFlare AI backend at ${API_BASE_URL}: ${detail}`);
+  }
+
+  if (!response.ok) {
+    const errorBody = await response.text().catch(() => 'Unknown server error');
+    throw new Error(`FraudFlare AI Audio API error (${response.status}): ${errorBody}`);
+  }
+
+  return (await response.json()) as ScanResponse;
+}
+
 // ── Explicit Judge Demo Mode (never called automatically on error) ──
 
 const SIMULATED_DEMO_RESPONSES: Record<string, ScanResponse> = {
