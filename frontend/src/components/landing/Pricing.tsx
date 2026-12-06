@@ -1,189 +1,189 @@
 // ─────────────────────────────────────────────────────────────
-//  FraudFlare AI Enterprise Landing · Pricing
-//  Strictly matched to Stitch screen projects/1873559564137532359
-//  3-tier cards with Highlighted Dark Navy (#0B1120) Enterprise Pro
+//  FraudFlare AI Enterprise Landing · Pricing & Earning Model
+//  3-tier SaaS & API model: Community Free, Pro / Team, Enterprise
 // ─────────────────────────────────────────────────────────────
 import { Check, Minus } from 'lucide-react';
 
 export function Pricing() {
   return (
     <section id="pricing" className="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
-      
+
       {/* Header */}
       <div className="text-center max-w-xl mx-auto mb-16">
         <div className="text-xs font-mono-code uppercase tracking-wider text-blue-600 font-semibold mb-2">
-          Predictable Enterprise Tiers
+          Sustainable Earning Model
         </div>
         <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-          Transparent protection for teams of any scale
+          Free for citizens. Scalable for teams &amp; enterprises.
         </h2>
         <p className="mt-3 text-sm sm:text-base text-slate-600">
-          All plans include full zero-day heuristic updates and unlimited scan queries.
+          Every plan includes FraudFlare AI multi-agent detection, Scam DNA explainability, and Victim Rescue guidance.
         </p>
       </div>
 
       {/* 3 Tier Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-        
-        {/* Tier 1: Starter */}
+
+        {/* Tier 1: Community Free */}
         <div className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-8 flex flex-col justify-between shadow-xs hover:border-slate-300 transition-colors">
           <div>
             <div className="text-xs font-mono-code uppercase tracking-wider text-slate-500 font-semibold mb-2">
-              Developer / Startup
+              Individuals &amp; Citizens
             </div>
-            <h3 className="text-2xl font-bold text-slate-900">Starter</h3>
+            <h3 className="text-2xl font-bold text-slate-900">Community</h3>
             <p className="mt-2 text-xs sm:text-sm text-slate-600">
-              For small teams securing internal communications and APIs.
+              Always free personal protection against SMS, WhatsApp, email, and UPI scams.
             </p>
-            
+
             <div className="mt-6 flex items-baseline gap-1">
-              <span className="text-4xl font-extrabold tracking-tight text-slate-900">$49</span>
+              <span className="text-4xl font-extrabold tracking-tight text-slate-900">₹0</span>
               <span className="text-slate-500 text-sm font-medium">/ month</span>
             </div>
 
             <ul className="mt-8 space-y-3 text-sm text-slate-600">
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-600 shrink-0" />
-                <span>Up to 25 protected seats</span>
+                <span>Multi-agent URL, Sender &amp; Intent scan</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-600 shrink-0" />
-                <span>Telegram &amp; WhatsApp webhook API</span>
+                <span>Scam DNA psychological breakdown</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-600 shrink-0" />
-                <span>10,000 real-time link scans / mo</span>
+                <span>Before You Act &amp; Victim Rescue guide</span>
               </li>
               <li className="flex items-center gap-2.5 text-slate-400">
                 <Minus className="w-4 h-4 text-slate-300 shrink-0" />
-                <span>Dedicated SOC integration</span>
+                <span>High-volume webhook API</span>
               </li>
             </ul>
           </div>
 
           <div className="mt-8 pt-6 border-t border-slate-100">
             <a
-              href="#scanner"
+              href="?page=dashboard"
               className="block w-full text-center py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 font-medium text-sm transition-colors cursor-pointer"
             >
-              Deploy Starter
+              Launch Free Scanner
             </a>
           </div>
         </div>
 
-        {/* Tier 2: Enterprise Business (HIGHLIGHTED: #0B1120 Dark Navy Theme) */}
+        {/* Tier 2: Pro / Business API */}
         <div className="rounded-2xl bg-[#0B1120] text-white p-7 sm:p-8 flex flex-col justify-between shadow-xl relative border border-slate-700/80 -my-2 lg:-my-4">
-          
-          {/* Badge */}
+
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-blue-600 text-white font-mono-code text-[11px] font-semibold tracking-wider uppercase shadow-md whitespace-nowrap">
-            Most Popular · CISO Choice
+            Core Revenue · SaaS &amp; API
           </div>
 
           <div>
             <div className="text-xs font-mono-code uppercase tracking-wider text-blue-400 font-semibold mb-2">
-              Growth &amp; Mid-Market
+              Fintechs, Startups &amp; Teams
             </div>
-            <h3 className="text-2xl font-bold text-white">Enterprise Business</h3>
+            <h3 className="text-2xl font-bold text-white">FraudFlare Pro</h3>
             <p className="mt-2 text-xs sm:text-sm text-slate-400">
-              Complete threat prevention across email, chat, and mobile messaging.
+              API &amp; webhook integration for payment apps, messaging bots, and support teams.
             </p>
-            
+
             <div className="mt-6 flex items-baseline gap-1">
-              <span className="text-4xl font-extrabold tracking-tight text-white">$199</span>
+              <span className="text-4xl font-extrabold tracking-tight text-white">₹1,499</span>
               <span className="text-slate-400 text-sm font-medium">/ month</span>
             </div>
 
             <ul className="mt-8 space-y-3 text-sm text-slate-300">
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-400 shrink-0" />
-                <span>Up to 250 protected team members</span>
+                <span>50,000 REST API &amp; webhook scans / mo</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-400 shrink-0" />
-                <span>All channels: SMS, Slack, Telegram, M365</span>
+                <span>Priority LLM intent &amp; Scam DNA scoring</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-400 shrink-0" />
-                <span>Real-time DOM clone analysis &amp; sandbox</span>
+                <span>Persistent PostgreSQL audit trail</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-400 shrink-0" />
-                <span>Automated DNS sinkhole &amp; token revocation</span>
+                <span>Custom brand &amp; TRAI DLT allowlists</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-400 shrink-0" />
-                <span>SIEM export (Splunk, Datadog)</span>
+                <span>Bilingual (EN / HI) warning payloads</span>
               </li>
             </ul>
           </div>
 
           <div className="mt-8 pt-6 border-t border-slate-800">
             <a
-              href="#scanner"
+              href="?page=dashboard"
               className="block w-full text-center py-3 px-4 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition-all shadow-md cursor-pointer"
             >
-              Start 14-Day Enterprise Trial
+              Try Pro API in Dashboard
             </a>
           </div>
         </div>
 
-        {/* Tier 3: Custom / Fortune 500 */}
+        {/* Tier 3: FraudFlare Enterprise */}
         <div className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-8 flex flex-col justify-between shadow-xs hover:border-slate-300 transition-colors">
           <div>
             <div className="text-xs font-mono-code uppercase tracking-wider text-slate-500 font-semibold mb-2">
-              Global Scale
+              Banks, Telecoms &amp; Platforms
             </div>
-            <h3 className="text-2xl font-bold text-slate-900">Custom / Sovereign</h3>
+            <h3 className="text-2xl font-bold text-slate-900">FraudFlare Enterprise</h3>
             <p className="mt-2 text-xs sm:text-sm text-slate-600">
-              On-premise appliance, air-gapped sandboxes, and sovereign telemetry.
+              Dedicated deployment, custom threat intelligence feeds, and enterprise licensing.
             </p>
-            
+
             <div className="mt-6 flex items-baseline gap-1">
               <span className="text-4xl font-extrabold tracking-tight text-slate-900">Custom</span>
-              <span className="text-slate-500 text-sm font-medium">annual billing</span>
+              <span className="text-slate-500 text-sm font-medium">annual license</span>
             </div>
 
             <ul className="mt-8 space-y-3 text-sm text-slate-600">
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-600 shrink-0" />
-                <span>Unlimited seats &amp; enterprise telemetry</span>
+                <span>Dedicated VPC / on-premise deployment</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-600 shrink-0" />
-                <span>On-premise air-gapped cluster option</span>
+                <span>Usage-based enterprise API licensing</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-600 shrink-0" />
-                <span>Custom zero-day threat feeds &amp; SLA</span>
+                <span>SIEM &amp; SOC webhook integration</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-blue-600 shrink-0" />
-                <span>24/7 Dedicated Threat Intelligence Analyst</span>
+                <span>Custom domain &amp; sender watchlists</span>
               </li>
             </ul>
           </div>
 
           <div className="mt-8 pt-6 border-t border-slate-100">
             <a
-              href="mailto:sales@phishlens.ai"
+              href="https://github.com/Kishan-shah12/FraudFlare-AI"
+              target="_blank"
+              rel="noopener noreferrer"
               className="block w-full text-center py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm transition-colors cursor-pointer"
             >
-              Speak with Security Architect
+              View FraudFlare AI Enterprise
             </a>
           </div>
         </div>
 
       </div>
 
-      {/* Compliance reassurance footer */}
+      {/* Honest positioning footer */}
       <div className="mt-12 text-center text-xs text-slate-500 flex flex-wrap items-center justify-center gap-6">
-        <span>ISO 27001 Certified</span>
+        <span>Zero-PII Audit Masking</span>
         <span>•</span>
-        <span>HIPAA &amp; HITECH Compliant</span>
+        <span>Bilingual EN / HI</span>
         <span>•</span>
-        <span>GDPR &amp; CCPA Data Sovereignty</span>
+        <span>Explainable Scam DNA</span>
         <span>•</span>
-        <span>99.99% Guaranteed SLA</span>
+        <span>Open-Source Core (MIT)</span>
       </div>
 
     </section>

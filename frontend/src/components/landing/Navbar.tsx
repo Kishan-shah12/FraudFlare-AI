@@ -42,7 +42,7 @@ export function Navbar({ onNavigateToDashboard }: NavbarProps) {
           </div>
           <div className="flex items-baseline">
             <span className="font-bold text-lg tracking-tight text-slate-900">
-              Phish<span className="text-blue-600">Lens</span>
+              Fraud<span className="text-blue-600">Flare AI</span>
             </span>
             <span className="ml-1.5 px-1.5 py-0.5 text-[9px] font-semibold bg-slate-100 border border-slate-200 rounded text-slate-600 uppercase tracking-wider hidden sm:inline-block">
               Enterprise
