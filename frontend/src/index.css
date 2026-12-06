@@ -200,14 +200,12 @@ body {
   color: #0F172A !important;
 }
 
-.fraudflare-light .bg-black,
-.fraudflare-light .bg-black\/80,
-.fraudflare-light .bg-black\/40 {
+.fraudflare-light [class*="bg-black"] {
   background-color: #F8FAFC !important;
 }
 
 .fraudflare-light nav.sticky {
-  background-color: rgba(255, 255, 255, 0.9) !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
   border-color: #E2E8F0 !important;
 }
 
@@ -216,79 +214,87 @@ body {
   border-color: #E2E8F0 !important;
 }
 
-.fraudflare-light .bg-zinc-950,
-.fraudflare-light .bg-zinc-900,
-.fraudflare-light .bg-slate-900\/85,
-.fraudflare-light .bg-slate-900\/80,
-.fraudflare-light .bg-slate-900\/90,
-.fraudflare-light .bg-slate-950\/75,
-.fraudflare-light .bg-slate-950\/70,
-.fraudflare-light .bg-slate-950\/60 {
+.fraudflare-light [class*="bg-zinc-9"],
+.fraudflare-light [class*="bg-slate-9"],
+.fraudflare-light [class*="bg-neutral-9"] {
   background-color: #FFFFFF !important;
 }
 
-.fraudflare-light .bg-slate-800,
-.fraudflare-light .bg-slate-800\/60 {
+.fraudflare-light [class*="bg-zinc-8"],
+.fraudflare-light [class*="bg-slate-8"],
+.fraudflare-light [class*="bg-neutral-8"] {
   background-color: #F1F5F9 !important;
 }
 
-.fraudflare-light .border-slate-800,
-.fraudflare-light .border-slate-800\/90,
-.fraudflare-light .border-slate-700,
-.fraudflare-light .border-slate-700\/80,
-.fraudflare-light .border-slate-700\/60,
-.fraudflare-light .border-white\/\[0\.06\],
-.fraudflare-light .border-white\/\[0\.08\],
-.fraudflare-light .border-white\/\[0\.12\] {
+.fraudflare-light [class*="border-slate-8"],
+.fraudflare-light [class*="border-slate-7"],
+.fraudflare-light [class*="border-zinc-8"],
+.fraudflare-light [class*="border-neutral-8"],
+.fraudflare-light [class*="border-white/"] {
   border-color: #E2E8F0 !important;
 }
 
-.fraudflare-light .text-zinc-100,
-.fraudflare-light .text-slate-100,
-.fraudflare-light .text-zinc-200,
-.fraudflare-light .text-slate-200 {
+.fraudflare-light [class*="text-zinc-1"],
+.fraudflare-light [class*="text-zinc-2"],
+.fraudflare-light [class*="text-slate-1"],
+.fraudflare-light [class*="text-slate-2"],
+.fraudflare-light [class*="text-neutral-1"],
+.fraudflare-light [class*="text-neutral-2"] {
   color: #0F172A !important;
 }
 
-.fraudflare-light .text-zinc-300,
-.fraudflare-light .text-slate-300 {
-  color: #334155 !important;
+.fraudflare-light [class*="text-zinc-3"],
+.fraudflare-light [class*="text-slate-3"],
+.fraudflare-light [class*="text-neutral-3"],
+.fraudflare-light [class*="text-gray-3"] {
+  color: #1E293B !important;
 }
 
-.fraudflare-light .text-zinc-400,
-.fraudflare-light .text-slate-400,
-.fraudflare-light .text-zinc-500,
-.fraudflare-light .text-slate-500 {
+.fraudflare-light [class*="text-zinc-4"],
+.fraudflare-light [class*="text-zinc-5"],
+.fraudflare-light [class*="text-zinc-6"],
+.fraudflare-light [class*="text-slate-4"],
+.fraudflare-light [class*="text-slate-5"],
+.fraudflare-light [class*="text-neutral-4"],
+.fraudflare-light [class*="text-neutral-5"],
+.fraudflare-light [class*="text-gray-4"],
+.fraudflare-light [class*="text-gray-5"] {
   color: #475569 !important;
 }
 
-.fraudflare-light .text-cyan-400,
-.fraudflare-light .text-cyan-300 {
-  color: #0284C7 !important;
+.fraudflare-light [class*="text-cyan-"] {
+  color: #0369A1 !important;
 }
 
-.fraudflare-light .text-emerald-400,
-.fraudflare-light .text-emerald-300,
-.fraudflare-light .text-emerald-200\/90 {
+.fraudflare-light [class*="text-emerald-"] {
   color: #047857 !important;
 }
 
-.fraudflare-light .text-amber-300,
-.fraudflare-light .text-amber-400 {
+.fraudflare-light [class*="text-amber-"] {
   color: #B45309 !important;
 }
 
-.fraudflare-light .text-rose-300,
-.fraudflare-light .text-rose-400 {
+.fraudflare-light [class*="text-orange-"] {
+  color: #C2410C !important;
+}
+
+.fraudflare-light [class*="text-rose-"] {
   color: #BE123C !important;
 }
 
-.fraudflare-light .text-indigo-300 {
+.fraudflare-light [class*="text-indigo-"] {
   color: #4338CA !important;
 }
 
-.fraudflare-light h1.bg-gradient-to-r {
-  background-image: linear-gradient(to right, #0F172A, #1D4ED8, #334155) !important;
+/* Keep white text inside primary gradient CTA buttons */
+.fraudflare-light button[class*="bg-gradient-to-r"] {
+  color: #FFFFFF !important;
+}
+
+.fraudflare-light h1 {
+  background-image: none !important;
+  color: #0F172A !important;
+  -webkit-text-fill-color: #0F172A !important;
 }
 
 .fraudflare-light textarea,
@@ -297,4 +303,9 @@ body {
   background-color: #F8FAFC !important;
   color: #0F172A !important;
   border-color: #CBD5E1 !important;
+}
+
+.fraudflare-light textarea::placeholder,
+.fraudflare-light input::placeholder {
+  color: #64748B !important;
 }
