@@ -140,7 +140,7 @@ export const MobileSidebar = ({
               ease: "easeInOut",
             }}
             className={cn(
-              "fixed h-full w-full inset-0 bg-slate-950/95 backdrop-blur-xl p-8 z-[120] flex flex-col justify-between border-r border-slate-800",
+              "fixed h-full w-full inset-0 bg-slate-950/95 backdrop-blur-xl p-6 sm:p-8 z-[120] flex flex-col justify-between overflow-y-auto border-r border-slate-800",
               className
             )}
           >
@@ -167,7 +167,7 @@ export const SidebarLink = ({
   className?: string;
   props?: Record<string, unknown>;
 }) => {
-  const { open, animate } = useSidebar();
+  const { open, setOpen, animate } = useSidebar();
   return (
     <a
       href={link.href || "#"}
@@ -175,6 +175,9 @@ export const SidebarLink = ({
         if (link.onClick) {
           e.preventDefault();
           link.onClick();
+        }
+        if (typeof window !== "undefined" && window.innerWidth < 768) {
+          setOpen(false);
         }
       }}
       className={cn(

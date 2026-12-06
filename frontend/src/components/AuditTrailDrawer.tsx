@@ -539,18 +539,18 @@ export function LiveAuditFeed({ lang }: { lang: Language }) {
         variant="ghost"
         onClick={handleToggle}
         aria-expanded={open}
-        className="w-full h-auto p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02] rounded-none transition-colors"
+        className="w-full h-auto p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02] rounded-none transition-colors whitespace-normal"
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
           <div
             className="w-9 h-9 rounded-xl text-base bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0 text-cyan-400"
             aria-hidden
           >
             📋
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <p className="m-0 text-sm font-bold text-zinc-100 font-sans tracking-tight">
+              <p className="m-0 text-sm sm:text-sm font-bold text-zinc-100 font-sans tracking-tight">
                 {lang === 'hi' ? 'हालिया ऑडिट लॉग' : 'Recent Audit Logs'}
               </p>
               <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] text-zinc-500 font-mono border border-white/[0.06] bg-black/40">
@@ -558,7 +558,7 @@ export function LiveAuditFeed({ lang }: { lang: Language }) {
                 30s poll
               </span>
             </div>
-            <p className="m-0 text-[11px] text-zinc-500 font-sans">
+            <p className="m-0 mt-0.5 text-xs sm:text-[11px] text-zinc-500 font-sans leading-snug break-words">
               {lang === 'hi' ? 'पिछले स्कैन का लाइव फ़ीड (हर 30 सेकंड में ऑटो-रिफ्रेश)' : 'Live feed of previous scans (auto-refreshed every 30s)'}
             </p>
           </div>
@@ -630,9 +630,9 @@ export function LiveAuditFeed({ lang }: { lang: Language }) {
                   >
                     {/* 1. Scan ID */}
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="sm:hidden text-[10px] text-zinc-500 font-bold uppercase font-mono">ID:</span>
+                      <span className="sm:hidden text-xs text-zinc-500 font-bold uppercase font-mono">ID:</span>
                       <code
-                        className="text-[11px] font-mono text-cyan-400 px-2 py-0.5 rounded-md border border-cyan-500/20 bg-cyan-500/5"
+                        className="text-xs sm:text-[11px] font-mono text-cyan-400 px-2 py-0.5 rounded-md border border-cyan-500/20 bg-cyan-500/5"
                         title={log.scan_id}
                       >
                         {log.scan_id.slice(0, 8)}…
@@ -641,22 +641,22 @@ export function LiveAuditFeed({ lang }: { lang: Language }) {
 
                     {/* 2. Risk Score */}
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="sm:hidden text-[10px] text-zinc-500 font-bold uppercase font-mono">Score:</span>
-                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono tracking-wider border ${tierClass}`}>
-                        {log.overall_risk_score} <span className="text-[9px] opacity-75">/100</span>
+                      <span className="sm:hidden text-xs text-zinc-500 font-bold uppercase font-mono">Score:</span>
+                      <span className={`px-2.5 py-0.5 rounded-full text-xs sm:text-[11px] font-bold font-mono tracking-wider border ${tierClass}`}>
+                        {log.overall_risk_score} <span className="text-[10px] sm:text-[9px] opacity-75">/100</span>
                       </span>
                     </div>
 
                     {/* 3. Verdict */}
                     <p
-                      className="m-0 text-xs text-zinc-300 font-sans leading-snug line-clamp-2"
+                      className="m-0 text-sm sm:text-xs text-zinc-300 font-sans leading-snug line-clamp-2 break-words"
                       title={resolvedVerdict}
                     >
                       {resolvedVerdict}
                     </p>
 
                     {/* 4. Timestamp */}
-                    <div className="flex items-center sm:justify-end gap-1.5 text-[10px] text-zinc-600 font-mono shrink-0">
+                    <div className="flex items-center sm:justify-end gap-1.5 text-xs sm:text-[10px] text-zinc-500 sm:text-zinc-600 font-mono shrink-0">
                       <span>{timeAgo(log.timestamp)}</span>
                     </div>
                   </div>
