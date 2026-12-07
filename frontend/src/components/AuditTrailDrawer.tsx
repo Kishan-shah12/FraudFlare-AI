@@ -131,9 +131,9 @@ function AgentCard({
         variant="ghost"
         onClick={onToggle}
         aria-expanded={expanded}
-        className="w-full h-auto p-3 sm:p-4 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02] rounded-none transition-colors"
+        className="w-full h-auto p-3 sm:p-4 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02] rounded-none transition-colors whitespace-normal"
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
           <div
             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-base transition-colors ${
               isElevatedRisk
@@ -167,7 +167,7 @@ function AgentCard({
       {/* Collapsible body */}
       <div
         className={`transition-all duration-300 ease-in-out ${
-          expanded ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0 overflow-hidden'
+          expanded ? 'max-h-none opacity-100' : 'max-h-0 opacity-0 overflow-hidden'
         }`}
       >
         <div className="px-3 sm:px-4 pb-4 pt-1 mobile-card-padding border-t border-white/[0.06]">
@@ -696,7 +696,7 @@ export function AuditTrailDrawer({ auditTrail, recommendation, processingTimeMs,
     setExpanded(prev => ({ ...prev, [key]: !prev[key] }));
 
   return (
-    <div className="flex flex-col gap-4 w-full max-sm:w-[100vw] mobile-drawer-fit">
+    <div className="flex flex-col gap-4 w-full min-w-0">
       {auditTrail && (
         <>
           {/* Section header */}

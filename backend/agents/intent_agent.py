@@ -397,6 +397,12 @@ _LOTTERY_JOB_PATTERNS = [
     re.compile(r"\bghar\s*baithe\s*(?:paise\s*)?kamao\b", re.IGNORECASE),
     re.compile(r"\bhttps?://t\.me/[a-zA-Z0-9_\-]+\b", re.IGNORECASE),
     re.compile(r"\bjoin\s+telegram\b", re.IGNORECASE),
+    # Investment, Crypto & Guaranteed Return Scams
+    re.compile(r"\bguaranteed\s+(?:\d+%\s+)?(?:profit|returns?|income)\b", re.IGNORECASE),
+    re.compile(r"\bdouble\s+your\s+money\b", re.IGNORECASE),
+    re.compile(r"\b(?:crypto|stock|trading|forex)\s+(?:signal|tips?)\s+group\b", re.IGNORECASE),
+    re.compile(r"\bdeposit\s+(?:₹|rs\.?|inr)?\s*[\d,]+\s+(?:minimum\s+)?(?:via\s+upi|to\s+start|now)\b", re.IGNORECASE),
+    re.compile(r"\b\d{2,3}%\s+(?:profit|return|returns)\s+(?:in|within)\s+\d+\s*(?:days?|hours?|weeks?)\b", re.IGNORECASE),
 ]
 
 # Benign Baseline Markers

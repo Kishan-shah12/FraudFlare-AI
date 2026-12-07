@@ -589,6 +589,13 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
 
             </BentoGrid>
 
+            {/* Mobile Risk Gauge — shown right after scan on mobile */}
+            {result && (
+              <div className="block sm:hidden mt-6 w-full max-w-sm mx-auto">
+                <RiskGauge result={result} isLoading={isLoading} />
+              </div>
+            )}
+
             {/* ── Before You Act & Scam DNA (shown when result exists) ── */}
             {result && (
               <div className="mt-6 space-y-6">
@@ -615,13 +622,6 @@ function DashboardView({ onNavigateToLanding }: { onNavigateToLanding?: () => vo
             <div className="mt-6">
               <FaqPanel />
             </div>
-
-            {/* Mobile Risk Gauge — clean full-width fit without shrink clipping */}
-            {result && (
-              <div className="block sm:hidden mt-4 w-full max-w-sm mx-auto">
-                <RiskGauge result={result} isLoading={isLoading} />
-              </div>
-            )}
 
             {/* ── Empty state ── */}
             {!result && !isLoading && !error && (
