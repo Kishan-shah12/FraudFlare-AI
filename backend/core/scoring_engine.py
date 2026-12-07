@@ -718,6 +718,13 @@ def compute_score(
     if is_otp_harvest and (url_r.risk_score >= 50 or sender_r.risk_score >= 50):
         final_score = max(final_score, 90.0)
         heuristics.append("CRITICAL_ESCALATION: Active OTP harvesting mechanism targeted at victim")
+    elif (
+        is_otp_harvest
+        and sender_r.sender_category != SenderCategoryEnum.OFFICIAL_TRAI_HEADER
+        and intent_r.risk_score >= 70
+    ):
+        final_score = max(final_score, 78.0)
+        heuristics.append("CRITICAL_ESCALATION: Explicit OTP/credential harvesting under urgency from unverified source")
 
     # Rule 3b: Phishing Link Distributed via Personal GSM Number
     if sender_r.sender_category == SenderCategoryEnum.PERSONAL_GSM and url_r.status == AgentStatusEnum.SUCCESS and url_r.risk_score >= 35:
@@ -739,12 +746,23 @@ def compute_score(
         final_score = max(final_score, 82.0)
         heuristics.append("HIGH_RISK_ESCALATION: Coercive psychological extortion detected from unverified sender")
 
-    # Rule 4b: Part-Time Job / Advance Fee / Lottery Scam Solicitation
+    # Rule 4b: Part-Time Job / Advance Fee / Investment / Lottery Scam Solicitation
     is_lottery_or_job = (
         intent_r.detected_intent == DetectedIntentEnum.LOTTERY_REWARD
         or "LOTTERY_JOB_SCAM_FLAG" in intent_r.flags
     )
-    if is_lottery_or_job:
+    has_advance_fee_or_guaranteed_return = bool(re.search(
+        r'\b(?:registration\s+fee|refundable\s+.*fee|processing\s+fee|advance\s+fee|'
+        r'deposit\s+(?:₹|rs\.?|inr)?\s*[\d,]+.*(?:upi|now|to\s+start)|'
+        r'send\s+money\s+to\s+(?:our\s+)?(?:personal\s+)?upi|'
+        r'guaranteed\s+(?:\d+%\s+)?(?:profit|returns?)|double\s+your\s+money)\b',
+        sanitized_content,
+        re.IGNORECASE,
+    ))
+    if has_advance_fee_or_guaranteed_return and sender_r.sender_category != SenderCategoryEnum.OFFICIAL_TRAI_HEADER:
+        final_score = max(final_score, 76.0)
+        heuristics.append("HIGH_RISK_ESCALATION: Advance-fee job/investment or guaranteed-return payment demand detected")
+    elif is_lottery_or_job:
         final_score = max(final_score, 45.0)
         heuristics.append("CAUTION_ESCALATION: Advance-fee reward or part-time task solicitation detected")
 
