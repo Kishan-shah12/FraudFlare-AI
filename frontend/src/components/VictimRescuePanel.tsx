@@ -115,20 +115,43 @@ export function VictimRescuePanel({ scanResult = null }: VictimRescuePanelProps)
     setSubmitting(true);
     setReportSuccess(null);
     setReportError(null);
+
+    let refId = '';
     try {
       const res = await submitScamReport({
         target: reportTarget,
         type: reportType,
         details: reportDetails,
       });
-      setReportSuccess(`Complaint recorded (Ref: ${res.report_id.slice(0, 8)}…) for "${res.target}".`);
-      setReportTarget('');
-      setReportDetails('');
-    } catch (err) {
-      setReportError(err instanceof Error ? err.message : 'Unable to submit report.');
+      refId = res.report_id.slice(0, 8);
+      setReportSuccess(`Complaint recorded (Ref: ${refId}…). Opening your email app…`);
+    } catch {
+      setReportSuccess('Opening your email app with the pre-filled scam report…');
     } finally {
       setSubmitting(false);
     }
+
+    const subject = encodeURIComponent(
+      `[FraudFlare AI Scam Report] ${reportType.replace(/_/g, ' ').toUpperCase()} — ${reportTarget.trim()}`
+    );
+    const body = encodeURIComponent(
+      [
+        'Scam / Cybercrime Report',
+        '------------------------',
+        refId ? `FraudFlare Reference ID: ${refId}` : null,
+        `Reported Target (URL / Phone / UPI): ${reportTarget.trim()}`,
+        `Category: ${reportType.replace(/_/g, ' ')}`,
+        '',
+        'Incident Details:',
+        reportDetails.trim() || 'No additional details provided.',
+        '',
+        'Note: Please attach screenshots and transaction IDs (UTR) if applicable.',
+      ]
+        .filter((line) => line !== null)
+        .join('\n')
+    );
+
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
   };
 
   return (
